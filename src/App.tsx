@@ -9,19 +9,23 @@ import StoryPage from './pages/StoryPage'
 import Priser from './pages/Priser'
 import Contact from './pages/Contact'
 import ScrollToTopButton from './components/ScrollToTopButton'
+import ScrollToTop from './components/ScrollToTop'
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/stories/:slug" element={<StoryPage /> } />
-        <Route path="/portfolio/:id" element={<Gallery />} />
-        <Route path="/priser" element={<Priser />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+      <main id="main-content" className="min-h-dvh">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/stories/:slug" element={<StoryPage />} />
+          <Route path="/portfolio/:id" element={<Gallery />} />
+          <Route path="/priser" element={<Priser />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
       <ScrollToTopButton />
       <Footer />
     </Router>

@@ -1,0 +1,23 @@
+/**
+ * Shared responsive layout tokens (mobile-first).
+ * Breakpoints: default → md (tablet) → lg (laptop) → xl (large).
+ */
+export const pageContainer =
+  "mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12"
+
+/** Vertical padding for sections below the hero / mid-page (no extra top offset). */
+export const sectionY =
+  "py-12 sm:py-14 md:py-16 lg:py-20 xl:py-24"
+
+export const sectionYCompact =
+  "py-10 sm:py-12 md:py-14 lg:py-16"
+
+/**
+ * First block under fixed nav: top offset + bottom padding only
+ * (do not combine with sectionY — those also set padding-top).
+ */
+export const firstSectionBelowNav =
+  "pt-24 pb-12 sm:pb-14 md:pt-28 md:pb-16 lg:pb-20 xl:pb-24"
+
+/** Pages that need nav clearance without duplicating section vertical rhythm. */
+export const belowNav = "pt-24 md:pt-28"

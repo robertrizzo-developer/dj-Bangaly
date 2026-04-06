@@ -5,33 +5,29 @@ const ScrollToTopButton = () => {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 200) {
-        setVisible(true)
-      } else {
-        setVisible(false)
-      }
+      setVisible(window.scrollY > 240)
     }
 
-    window.addEventListener("scroll", toggleVisibility)
+    window.addEventListener("scroll", toggleVisibility, { passive: true })
     return () => window.removeEventListener("scroll", toggleVisibility)
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    })
+    window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
-      className={`fixed top-6 right-6 z-50 transition-opacity duration-300 hover:scale-105 transition duration-500
-      ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+      aria-label="Scroll to top"
+      className={`fixed bottom-5 right-4 z-[60] transition-opacity duration-300 md:bottom-auto md:right-6 md:top-24 lg:top-28 ${
+        visible ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
     >
-      <div className="w-10 h-10 flex items-center justify-center border border-black/20 rounded-full bg-white/80 backdrop-blur hover:bg-black hover:text-white transition">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-lg shadow-md backdrop-blur transition hover:scale-105 hover:bg-neutral-900 hover:text-white md:h-11 md:w-11">
         ↑
-      </div>
+      </span>
     </button>
   )
 }

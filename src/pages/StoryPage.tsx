@@ -1,71 +1,112 @@
 import { useParams } from "react-router-dom"
+import {
+  galleryImagesForSlug,
+  storyHeroBySlug,
+  storyImagesBySlug,
+  type StorySlug,
+} from "../brollop_portfolio/images"
+import { useLanguage } from "../i18n/useLanguage"
+import { storyTranslationKey } from "../i18n/storyMeta"
+import { pageContainer, belowNav, sectionY } from "../layout/patterns"
+import { OptimizedImage } from "../components/OptimizedImage"
+import { Reveal } from "../components/Reveal"
 
-const stories = {
-  "lisa-jack": {
-    title: "Glamorous wedding at Biltmore Estate",
-    couple: "LISA + JACK",
-    image: "/src/assets/images/story1.jpg",
-  },
-  "emma-noah": {
-    title: "Romantic countryside celebration",
-    couple: "EMMA + NOAH",
-    image: "/src/assets/images/story2.jpg",
-  },
+function isStorySlug(s: string | undefined): s is StorySlug {
+  return s === "kevin-emilia" || s === "lova-markus"
+}
+
+/** Editorial mosaic: varied spans and aspects; images use object-contain in cells. */
+function storyGalleryCellClass(index: number): string {
+  const r = index % 8
+  const patterns = [
+    "md:col-span-7 aspect-[3/4]",
+    "md:col-span-5 aspect-[5/4]",
+    "md:col-span-5 aspect-[3/4]",
+    "md:col-span-7 aspect-[3/2]",
+    "md:col-span-4 aspect-square",
+    "md:col-span-4 aspect-[4/5]",
+    "md:col-span-4 aspect-[3/2]",
+    "md:col-span-12 aspect-[12/5]",
+  ]
+  return `relative overflow-hidden ${patterns[r] ?? patterns[0]}`
 }
 
 const StoryPage = () => {
   const { slug } = useParams()
+  const { t } = useLanguage()
 
-  const story = stories[slug as keyof typeof stories]
-
-  if (!story) {
-    return <div className="p-8">Story not found</div>
+  if (!isStorySlug(slug) || !storyImagesBySlug[slug].length) {
+    return (
+      <div
+        className={`${pageContainer} ${belowNav} py-16 text-center text-neutral-600`}
+      >
+        {t("storyNotFound")}
+      </div>
+    )
   }
 
-  return (
-    <div>
+  const prefix = storyTranslationKey(slug)
+  const title = t(`${prefix}.title`)
+  const couple = t(`${prefix}.couple`)
+  const intro = t(`${prefix}.intro`)
+  const heroSrc = storyHeroBySlug[slug]
+  const gallery = galleryImagesForSlug(slug)
 
-      {/* HERO FULL SCREEN */}
-      <section className="relative w-full h-screen">
+  return (
+    <article>
+      <section className="relative min-h-[min(100dvh,56rem)] w-full sm:min-h-dvh">
         <img
-          src={story.image}
-          className="w-full h-full object-cover"
+          src={heroSrc}
+          alt=""
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
 
-        {/* Overlay */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white bg-black/20">
-          <h1 className="text-4xl md:text-6xl font-light tracking-wide">
-            {story.title}
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/25 px-4 text-center text-white sm:px-6 md:px-8">
+          <h1 className="max-w-4xl text-3xl font-light leading-tight tracking-wide sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
+            {title}
           </h1>
 
-          <p className="text-sm mt-4 tracking-wide">
-            {story.couple}
+          <p className="mt-3 text-xs tracking-[0.2em] text-white/90 sm:mt-4 sm:text-sm md:text-base">
+            {couple}
           </p>
         </div>
       </section>
 
-      {/* CONTENT */}
-      <div className="px-8 py-16 max-w-5xl mx-auto space-y-12">
-
-        <p className="text-lg leading-relaxed text-gray-700">
-          This is where your full wedding story will live. 
-          You can describe the couple, the location, and the experience.
-        </p>
-
-        {/* Image grid */}
-        <div className="grid md:grid-cols-2 gap-6">
-          <img src="/src/assets/images/sample1.jpg" className="w-full h-[400px] object-cover" />
-          <img src="/src/assets/images/sample2.jpg" className="w-full h-[400px] object-cover" />
+      <section className="bg-white py-10 sm:py-12 md:py-14">
+        <div className={pageContainer}>
+          <Reveal>
+            <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-neutral-700 sm:text-xl md:text-2xl">
+              {intro}
+            </p>
+          </Reveal>
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <img src="/src/assets/images/sample3.jpg" className="w-full h-[400px] object-cover" />
-          <img src="/src/assets/images/sample4.jpg" className="w-full h-[400px] object-cover" />
+      <section className={`${sectionY} bg-neutral-50`}>
+        <div className={`${pageContainer} max-w-6xl`}>
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-12 md:gap-6 lg:gap-8">
+            {gallery.map((src, galleryIndex) => (
+              <div
+                key={src}
+                className={storyGalleryCellClass(galleryIndex)}
+              >
+                <OptimizedImage
+                  src={src}
+                  alt=""
+                  wrapperClassName="absolute inset-0 overflow-hidden"
+                  className=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
         </div>
-
-      </div>
-
-    </div>
+      </section>
+    </article>
   )
 }
 

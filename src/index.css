@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+/* Licensed Modern Symphony Serif: add WOFF2 files under /public/fonts and uncomment:
+@font-face {
+  font-family: "Modern Symphony Serif";
+  src: url("/fonts/Modern-Symphony-Serif.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+@theme {
+  --font-serif: "Modern Symphony Serif", "Cormorant Garamond Variable",
+    "Cormorant Garamond", Georgia, ui-serif, serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply m-0 min-h-dvh bg-white text-[1.05rem] leading-relaxed antialiased text-neutral-900;
+    font-family: var(--font-serif);
+  }
+
+  h1 {
+    @apply font-serif text-4xl font-light tracking-wide text-neutral-900 md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply font-serif text-3xl font-light tracking-wide text-neutral-900 md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply font-serif text-xl font-light tracking-wide text-neutral-900 md:text-2xl;
+  }
+
+  blockquote {
+    @apply font-serif text-lg font-light italic leading-relaxed text-neutral-700 md:text-xl lg:text-2xl;
+  }
+
+  .text-caption,
+  caption {
+    @apply text-xs font-normal tracking-wide text-neutral-500 sm:text-sm;
+  }
+}
