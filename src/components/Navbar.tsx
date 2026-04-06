@@ -1,16 +1,13 @@
-import { Link } from "react-router-dom"
+import { Link, useLocation} from "react-router-dom"
 import { pageContainer } from "../layout/patterns"
 import { useLanguage } from "../i18n/useLanguage"
 import type { Locale } from "../i18n/translations"
 
-const linkClass =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 py-2 text-xs transition-all duration-300 sm:min-h-0 sm:min-w-0 sm:px-3 sm:py-1.5 sm:text-sm md:text-sm lg:text-base hover:-translate-y-0.5 hover:bg-neutral-900 hover:text-white"
-
 const langBtn = (active: boolean) =>
-  `min-h-9 min-w-9 rounded-sm px-2 text-xs font-medium tracking-wide transition-colors sm:text-sm ${
+  `px-1.5 py-0.5 text-xs tracking-wide transition-colors sm:text-sm ${
     active
-      ? "bg-neutral-900 text-white"
-      : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+      ? "text-neutral-900 font-semibold underline underline-offset-4"
+      : "text-neutral-400 hover:text-neutral-900"
   }`
 
 const Navbar = () => {
@@ -18,22 +15,34 @@ const Navbar = () => {
 
   const pick = (next: Locale) => () => setLocale(next)
 
+ const location = useLocation()
+
+const isActive = (path: string) => location.pathname === path
+
+const navLinkClass = (active: boolean) =>
+  `inline-flex items-center justify-center px-3 py-2 text-xs transition-all duration-300 sm:text-sm md:text-sm lg:text-base ${
+    active
+      ? "font-semibold text-neutral-900 underline underline-offset-4"
+      : "text-neutral-600 hover:text-neutral-900 hover:-translate-y-0.5"
+  }`
+
+
   return (
     <nav className="fixed top-0 z-50 w-full bg-white/85 shadow-sm backdrop-blur-md supports-[backdrop-filter]:bg-white/70">
       <div
         className={`${pageContainer} relative flex items-center justify-center py-3 sm:py-3.5 md:py-4`}
       >
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 pe-14 sm:gap-x-4 sm:pe-16 md:gap-x-6 md:pe-20 lg:gap-x-8 lg:pe-24">
-          <Link to="/" className={linkClass}>
+          <Link to="/" className={navLinkClass(isActive("/"))}>
             {t("nav.home")}
           </Link>
-          <Link to="/portfolio" className={linkClass}>
+          <Link to="/portfolio" className={navLinkClass(isActive("/portfolio"))}>
             {t("nav.portfolio")}
           </Link>
-          <Link to="/priser" className={linkClass}>
+          <Link to="/priser" className={navLinkClass(isActive("/priser"))}>
             {t("nav.pricing")}
           </Link>
-          <Link to="/contact" className={linkClass}>
+          <Link to="/contact" className={navLinkClass(isActive("/contact"))}>
             {t("nav.contact")}
           </Link>
         </div>

@@ -10,6 +10,7 @@ import { storyTranslationKey } from "../i18n/storyMeta"
 import { pageContainer, belowNav, sectionY } from "../layout/patterns"
 import { OptimizedImage } from "../components/OptimizedImage"
 import { Reveal } from "../components/Reveal"
+import { StoryBackControl } from "../components/story/StoryBackControl"
 
 function isStorySlug(s: string | undefined): s is StorySlug {
   return s === "kevin-emilia" || s === "lova-markus"
@@ -37,11 +38,14 @@ const StoryPage = () => {
 
   if (!isStorySlug(slug) || !storyImagesBySlug[slug].length) {
     return (
-      <div
-        className={`${pageContainer} ${belowNav} py-16 text-center text-neutral-600`}
-      >
-        {t("storyNotFound")}
-      </div>
+      <>
+        <StoryBackControl />
+        <div
+          className={`${pageContainer} ${belowNav} py-16 text-center text-neutral-600`}
+        >
+          {t("storyNotFound")}
+        </div>
+      </>
     )
   }
 
@@ -54,6 +58,7 @@ const StoryPage = () => {
 
   return (
     <article>
+      <StoryBackControl />
       <section className="relative min-h-[min(100dvh,56rem)] w-full sm:min-h-dvh">
         <img
           src={heroSrc}

@@ -15,6 +15,7 @@ export type TranslationTree = {
     body: string
   }
   storyCard: { viewStory: string }
+  story: { back: string }
   stories: {
     kevinEmilia: { title: string; couple: string; intro: string }
     lovaMarkus: { title: string; couple: string; intro: string }
@@ -84,6 +85,7 @@ export const translations: Record<Locale, TranslationTree> = {
       body: "Kolaco Rizzo fångar kärlekshistorier med ett naturligt, romantiskt och redaktionellt uttryck. Från intima vigslar till destination weddings berättas varje historia med omsorg och konstnärlighet.",
     },
     storyCard: { viewStory: "Se berättelsen" },
+    story: { back: "Tillbaka" },
     stories: {
       kevinEmilia: {
         title: "Bröllop i Nacka Kyrka",
@@ -174,6 +176,7 @@ export const translations: Record<Locale, TranslationTree> = {
       body: "Kolaco Rizzo captures love stories with a natural, romantic, and editorial approach. From intimate ceremonies to destination weddings, every story is told with intention and artistry.",
     },
     storyCard: { viewStory: "View story" },
+    story: { back: "Back" },
     stories: {
       kevinEmilia: {
         title: "Wedding at Nacka Church",

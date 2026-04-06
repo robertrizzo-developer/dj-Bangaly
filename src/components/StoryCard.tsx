@@ -8,20 +8,18 @@ type StoryCardProps = {
   titleKey: string
   coupleKey: string
   slug: string
-  /** Homepage featured pair uses featuredLarge for both; compact/large for other layouts. */
+  /** Featured homepage: asymmetric frames without fixed min-heights. */
   layout?: StoryCardLayout
 }
 
-/** Wrapper controls aspect and clipping; image fills via absolute inset. */
-function frameClass(layout: StoryCardLayout): string {
-  const base = "relative w-full overflow-hidden bg-neutral-100"
+function imageFrameClass(layout: StoryCardLayout): string {
   switch (layout) {
     case "featuredLarge":
-      return `${base} aspect-[4/5] sm:aspect-[3/4] md:aspect-[4/5]`
+      return "aspect-[4/5] w-full object-cover object-center sm:aspect-[3/4] md:aspect-[4/5]"
     case "featuredCompact":
-      return `${base} aspect-[3/4] md:aspect-[5/6]`
+      return "aspect-[3/4] w-full object-cover object-center md:aspect-[5/6]"
     default:
-      return `${base} aspect-[3/4] sm:aspect-[4/5]`
+      return "aspect-[3/4] w-full object-cover object-center sm:aspect-[4/5]"
   }
 }
 
@@ -37,14 +35,18 @@ const StoryCard = ({
 
   return (
     <div className="space-y-4 md:space-y-5">
-      <div className={frameClass(layout)}>
+      <div className="relative w-full overflow-hidden bg-neutral-100">
+        <Link
+        to={`/stories/${slug}`}
+          className="inline-flex min-h-11 items-center justify-center text-sm underline underline-offset-4 transition-opacity hover:opacity-70 sm:min-h-0">
         <img
           src={image}
           alt={title}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className={imageFrameClass(layout)}
         />
+        </Link>
       </div>
 
       <div className="space-y-2 text-center md:space-y-3">
