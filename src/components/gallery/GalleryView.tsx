@@ -18,13 +18,13 @@ const GalleryView = () => {
           {/* CLEAN 2-COLUMN GRID */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 lg:gap-6">
             
-            <div className="aspect-[4/5] bg-neutral-200" />
-            <div className="aspect-[4/5] bg-neutral-200" />
+            <div className="aspect-[4/5] bg-kp-border/40" />
+            <div className="aspect-[4/5] bg-kp-border/40" />
 
-            <div className="aspect-[3/4] bg-neutral-200" />
-            <div className="aspect-[5/4] bg-neutral-200" />
+            <div className="aspect-[3/4] bg-kp-border/40" />
+            <div className="aspect-[5/4] bg-kp-border/40" />
 
-            <div className="aspect-[16/9] bg-neutral-200" />
+            <div className="aspect-[16/9] bg-kp-border/40" />
 
           </div>
         </Reveal>

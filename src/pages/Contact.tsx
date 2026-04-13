@@ -33,9 +33,9 @@ const CONTACT_EMAIL = "kolacostudio@gmail.com"
 const CONTACT_VISUAL_SRC = homeHeroImage
 
 const inputClassName =
-  "min-h-12 w-full rounded-none border-0 border-b border-neutral-300 bg-transparent px-1 py-3 text-base text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-900 focus:outline-none focus:ring-0 md:min-h-11 md:text-sm"
+  "min-h-12 w-full rounded-none border-0 border-b border-kp-border bg-transparent px-1 py-3 text-base text-kp-body placeholder:text-kp-subtle transition-colors focus:border-kp-cta focus:outline-none focus:ring-0 md:min-h-11 md:text-sm"
 
-const selectClassName = `${inputClassName} cursor-pointer appearance-none bg-white pr-8`
+const selectClassName = `${inputClassName} cursor-pointer appearance-none bg-kp-page pr-8`
 
 function interestMessage(packageId: string, loc: Locale): string {
   if (!isPackageId(packageId)) return ""
@@ -173,7 +173,7 @@ const Contact = () => {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-stretch md:gap-x-10 md:gap-y-0 lg:gap-x-12 xl:gap-x-14">
           <Reveal className="flex w-full flex-col items-center justify-center">
             <figure className="w-full max-w-xl lg:max-w-2xl">
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-kp-wash">
                 <img
                   src={CONTACT_VISUAL_SRC}
                   alt=""
@@ -190,11 +190,11 @@ const Contact = () => {
               <header className="w-full space-y-5 text-center md:text-left">
                 <h1
                   id="contact-heading"
-                  className="text-3xl font-light tracking-wide text-neutral-900 sm:text-4xl md:text-4xl lg:text-5xl"
+                  className="text-3xl font-light tracking-wide text-kp-heading sm:text-4xl md:text-4xl lg:text-5xl"
                 >
                   {t("contact.title")}
                 </h1>
-                <p className="text-sm leading-relaxed text-neutral-600 sm:text-base md:text-base lg:text-lg">
+                <p className="text-sm leading-relaxed text-kp-muted sm:text-base md:text-base lg:text-lg">
                   {t("contact.intro")}
                 </p>
               </header>
@@ -208,13 +208,13 @@ const Contact = () => {
               >
                 {submitted ? (
                   <div
-                    className="space-y-2 rounded-sm bg-neutral-100 px-4 py-4 text-sm text-neutral-800"
+                    className="space-y-2 rounded-sm bg-kp-wash px-4 py-4 text-sm text-kp-body"
                     role="status"
                   >
-                    <p className="font-medium text-neutral-900">
+                    <p className="font-medium text-kp-heading">
                       {t("contact.successTitle")}
                     </p>
-                    <p className="leading-relaxed text-neutral-600">
+                    <p className="leading-relaxed text-kp-muted">
                       {t("contact.successBody")}
                     </p>
                     <p className="text-caption">{t("contact.openMailHint")}</p>
@@ -308,7 +308,7 @@ const Contact = () => {
                   {form.package === "custom" ? (
                     <p
                       id="contact-package-custom-hint"
-                      className="text-caption text-neutral-500"
+                      className="text-caption text-kp-subtle"
                     >
                       {t("contact.customHelper")}
                     </p>
@@ -377,7 +377,7 @@ const Contact = () => {
 
                 <button
                   type="submit"
-                  className="min-h-12 w-full bg-neutral-900 px-6 py-3 text-sm font-normal tracking-wide text-white transition-colors hover:bg-neutral-800 sm:text-base md:w-auto md:self-start md:py-3.5"
+                  className="min-h-12 w-full bg-kp-cta px-6 py-3 text-sm font-normal tracking-wide text-white transition-colors hover:bg-kp-heading sm:text-base md:w-auto md:self-start md:py-3.5"
                 >
                   {t("contact.submit")}
                 </button>

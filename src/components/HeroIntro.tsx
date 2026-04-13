@@ -21,10 +21,10 @@ const HeroIntro = () => {
 
       <div className="relative z-10 flex min-h-dvh flex-col items-center justify-center px-4 text-center text-white md:px-6 lg:px-8">
         <div className="max-w-4xl space-y-3 sm:space-y-4">
-          <h1 className="text-4xl font-light tracking-[0.2em] sm:text-5xl md:text-6xl text-white lg:text-7xl xl:text-8xl">
+          <h1 className="text-6xl font-light tracking-[0.2em] sm:text-5xl md:text-6xl text-white lg:text-7xl xl:text-8xl">
             Kolaco Rizzo
           </h1>
-          <p className="text-xs font-light uppercase tracking-[0.35em] text-white/90 sm:text-sm md:text-base">
+          <p className="text-s font-bold uppercase tracking-[0.35em] text-white/90 sm:text-sm md:text-base">
             {t("hero.tagline")}
           </p>
         </div>

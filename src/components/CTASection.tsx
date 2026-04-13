@@ -15,7 +15,7 @@ const CTASection = () => {
           </h2>
           <Link
             to="/contact"
-            className="inline-flex mt-10 min-h-11 min-w-[8.5rem] items-center justify-center bg-neutral-900 px-6 py-2.5 text-sm text-white transition-colors hover:bg-neutral-800 sm:min-h-12 sm:px-8 sm:py-3 md:text-base"
+            className="inline-flex mt-10 min-h-11 min-w-[8.5rem] items-center justify-center bg-kp-cta px-6 py-2.5 text-sm text-white transition-colors hover:bg-kp-heading sm:min-h-12 sm:px-8 sm:py-3 md:text-base"
           >
             {t("cta.button")}
           </Link>

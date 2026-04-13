@@ -35,7 +35,7 @@ const StoryCard = ({
 
   return (
     <div className="space-y-4 md:space-y-5">
-      <div className="relative w-full overflow-hidden bg-neutral-100">
+      <div className="relative w-full overflow-hidden bg-kp-wash">
         <Link
         to={`/stories/${slug}`}
           className="inline-flex min-h-11 items-center justify-center text-sm underline underline-offset-4 transition-opacity hover:opacity-70 sm:min-h-0">

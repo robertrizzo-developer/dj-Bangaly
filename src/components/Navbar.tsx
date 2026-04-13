@@ -6,8 +6,8 @@ import type { Locale } from "../i18n/translations"
 const langBtn = (active: boolean) =>
   `px-1.5 py-0.5 text-xs tracking-wide transition-colors sm:text-sm ${
     active
-      ? "text-neutral-900 font-semibold underline underline-offset-4"
-      : "text-neutral-400 hover:text-neutral-900"
+      ? "text-kp-heading font-semibold underline underline-offset-4"
+      : "text-kp-subtle hover:text-kp-heading"
   }`
 
 const Navbar = () => {
@@ -22,13 +22,13 @@ const isActive = (path: string) => location.pathname === path
 const navLinkClass = (active: boolean) =>
   `inline-flex items-center justify-center px-3 py-2 text-xs transition-all duration-300 sm:text-sm md:text-sm lg:text-base ${
     active
-      ? "font-semibold text-neutral-900 underline underline-offset-4"
-      : "text-neutral-600 hover:text-neutral-900 hover:-translate-y-0.5"
+      ? "font-semibold text-kp-heading underline underline-offset-4"
+      : "text-kp-muted hover:text-kp-heading hover:-translate-y-0.5"
   }`
 
 
   return (
-    <nav className="fixed top-0 z-50 w-full bg-white/85 shadow-sm backdrop-blur-md supports-[backdrop-filter]:bg-white/70">
+    <nav className="fixed top-0 z-50 w-full bg-kp-page/90 shadow-sm backdrop-blur-md supports-[backdrop-filter]:bg-kp-page/78">
       <div
         className={`${pageContainer} relative flex items-center justify-center py-3 sm:py-3.5 md:py-4`}
       >

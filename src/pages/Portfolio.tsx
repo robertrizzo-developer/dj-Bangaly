@@ -21,7 +21,7 @@ const Portfolio = () => {
             <h1 className="text-3xl font-light tracking-wide sm:text-4xl md:text-5xl">
               {t("portfolio.title")}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:mt-4 sm:text-base md:text-lg">
+            <p className="mt-3 text-sm leading-relaxed text-kp-muted sm:mt-4 sm:text-base md:text-lg">
               {t("portfolio.subtitle")}
             </p>
           </Reveal>

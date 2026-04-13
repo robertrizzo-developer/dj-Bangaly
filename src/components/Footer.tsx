@@ -9,7 +9,7 @@ const Footer = () => {
   const { t } = useLanguage()
 
   return (
-    <footer className={`bg-neutral-50/80 ${sectionYCompact}`}>
+    <footer className={`bg-kp-wash/85 ${sectionYCompact}`}>
       <div className={`${pageContainer} space-y-8 md:space-y-10 lg:space-y-12`}>
         <Reveal>
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row md:items-start md:gap-8">

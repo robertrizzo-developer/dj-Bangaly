@@ -24,7 +24,7 @@ export function StoryBackControl() {
       type="button"
       onClick={goBack}
       aria-label={label}
-      className="fixed start-4 top-3.5 z-[60] flex items-center gap-2 rounded-sm border border-transparent bg-white/0 px-1.5 py-1.5 text-neutral-500 backdrop-blur-[2px] transition-[color,background-color,border-color] duration-300 ease-out hover:border-neutral-200/60 hover:bg-white/25 hover:text-neutral-800 sm:start-6 sm:top-4 md:start-8 md:top-4"
+      className="fixed start-4 top-3.5 z-[60] flex items-center gap-2 rounded-sm border border-transparent bg-transparent px-1.5 py-1.5 text-kp-subtle backdrop-blur-[2px] transition-[color,background-color,border-color] duration-300 ease-out hover:border-kp-border/70 hover:bg-kp-page/35 hover:text-kp-heading sm:start-6 sm:top-4 md:start-8 md:top-4"
     >
       <ArrowLeft
         className="size-[1.125rem] shrink-0 sm:size-5"

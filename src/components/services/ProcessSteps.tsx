@@ -21,7 +21,7 @@ const ProcessSteps = () => {
               <h3 className="text-base font-light sm:text-lg">
                 {t(titleKey)}
               </h3>
-              <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
+              <p className="text-sm leading-relaxed text-kp-muted sm:text-base">
                 {t(bodyKey)}
               </p>
             </div>

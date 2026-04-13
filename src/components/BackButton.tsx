@@ -8,7 +8,7 @@ const BackButton = () => {
     <div className="mb-8 md:mb-12">
       <Link
         to="/"
-        className="inline-flex items-center gap-2 text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+        className="inline-flex items-center gap-2 text-sm text-kp-subtle transition-colors hover:text-kp-heading"
       >
         <span aria-hidden="true">←</span>
         <span>{t("backHome")}</span>

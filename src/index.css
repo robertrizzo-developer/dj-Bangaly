@@ -35,79 +35,91 @@
     ui-serif,
     serif;
 
-  /* Signature font (Aylia) */
+  /* Signature font (Aylia) — use only for quotes via .editorial-quote / .testimonial-quote */
   --font-aylia: "Aylia", Georgia, serif;
+
+  /* Warm editorial palette (Mallory-style: ivory page, brown ink) */
+  --color-kp-page: #faf7f2;
+  --color-kp-wash: #f2ebe3;
+  --color-kp-heading: #252019;
+  --color-kp-body: #3d332c;
+  --color-kp-muted: #6e6358;
+  --color-kp-subtle: #958a7e;
+  --color-kp-border: #d8cfc3;
+  --color-kp-cta: #2a221c;
 }
 
 @layer components {
-
   /**
-   * Hero quote — editorial signature style
+   * All pull quotes — Aylia only (signature / handwritten editorial).
+   * Body copy stays serif; do not use Aylia outside blockquotes with these classes.
    */
-  blockquote.editorial-signature-quote {
-    font-family: "Aylia", Georgia, serif;
-    font-weight: 200;
+  blockquote.editorial-signature-quote,
+  .editorial-quote,
+  blockquote.testimonial-quote {
+    font-family: var(--font-aylia);
+    font-weight: 100;
     font-style: italic;
     font-synthesis: style;
-
-    letter-spacing: -0.035em;
-    line-height: 1.95;
-
-    color: rgb(38 38 38 / 0.78);
-    font-size: clamp(1.7rem, 4.5vw, 2.55rem);
-
-    text-align: center;
+    letter-spacing: -0.03em;
+    line-height: 1.9;
+    color: rgb(45 34 28 / 0.9);
     text-wrap: balance;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
+  blockquote.editorial-signature-quote {
+    font-size: clamp(1.7rem, 4.5vw, 2.55rem);
+    text-align: center;
+    font-style: cursive;
     margin: 0 auto;
     max-width: min(40rem, 100%);
     padding-inline: 0.5rem;
-
-    -webkit-font-smoothing: antialiased;
     transform: skewX(-0.35deg);
   }
 
-  .editorial-quote {
-    font-family: "Aylia", cursive !important;
-    font-weight: 200 !important;
-    font-style: normal;
-
-    font-size: clamp(2.2rem, 2vw, 2.6rem);
+  .editorial-quote:not(.testimonial-quote) {
+    font-size: clamp(2rem, 4vw, 2.65rem);
     line-height: 1.9;
+    letter-spacing: -0.025em;
+    text-align: center;
+    margin: 0;
+  }
+
+  blockquote.testimonial-quote {
+    font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+    line-height: 1.85;
     letter-spacing: -0.02em;
-
-    color: rgba(30, 30, 30, 0.85);
-
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    font-weight: 200;
   }
 }
 
 @layer base {
 
   html {
-    @apply scroll-smooth;
+    @apply scroll-smooth bg-kp-page;
   }
 
   body {
-    @apply m-0 min-h-dvh bg-white text-[1.05rem] leading-relaxed antialiased text-neutral-900;
+    @apply m-0 min-h-dvh bg-kp-page text-[1.05rem] leading-relaxed antialiased text-kp-body;
     font-family: var(--font-serif);
   }
 
   h1 {
-    @apply font-serif text-4xl font-light tracking-wide text-neutral-900 md:text-5xl lg:text-6xl;
+    @apply font-serif text-4xl font-light tracking-wide text-kp-heading md:text-5xl lg:text-6xl;
   }
 
   h2 {
-    @apply font-serif text-3xl font-light tracking-wide text-neutral-900 md:text-4xl lg:text-5xl;
+    @apply font-serif text-3xl font-light tracking-wide text-kp-heading md:text-4xl lg:text-5xl;
   }
 
   h3 {
-    @apply font-serif text-xl font-light tracking-wide text-neutral-900 md:text-2xl;
+    @apply font-serif text-xl font-light tracking-wide text-kp-heading md:text-2xl;
   }
 
   .text-caption,
   caption {
-    @apply text-xs font-normal tracking-wide text-neutral-500 sm:text-sm;
+    @apply text-xs font-normal tracking-wide text-kp-subtle sm:text-sm;
   }
 }

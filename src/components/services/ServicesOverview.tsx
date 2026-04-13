@@ -12,7 +12,7 @@ const ServicesOverview = () => {
           <h1 className="text-3xl font-light tracking-wide sm:text-4xl md:text-5xl lg:text-5xl">
             {t("priser.title")}
           </h1>
-          <p className="text-sm leading-relaxed text-neutral-600 sm:text-base md:text-lg">
+          <p className="text-sm leading-relaxed text-kp-muted sm:text-base md:text-lg">
             {t("priser.subtitle")}
           </p>
         </Reveal>

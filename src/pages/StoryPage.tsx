@@ -28,7 +28,7 @@ const StoryPage = () => {
       <>
         <StoryBackControl />
         <div
-          className={`${pageContainer} ${belowNav} py-16 text-center text-neutral-600`}
+          className={`${pageContainer} ${belowNav} py-16 text-center text-kp-muted`}
         >
           {t("storyNotFound")}
         </div>
@@ -67,17 +67,17 @@ const StoryPage = () => {
         </div>
       </section>
 
-      <section className="bg-white py-10 sm:py-12 md:py-14">
+      <section className="bg-kp-page py-10 sm:py-12 md:py-14">
         <div className={pageContainer}>
           <Reveal>
-            <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-neutral-700 sm:text-xl md:text-2xl">
+            <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-kp-body sm:text-xl md:text-2xl">
               {intro}
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className={`${sectionY} bg-neutral-50`}>
+      <section className={`${sectionY} bg-kp-wash`}>
         <div className={pageContainer}>
           <GalleryGrid images={gallery} />
         </div>

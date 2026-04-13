@@ -3,7 +3,7 @@ import { useLanguage } from "../i18n/useLanguage"
 import { pageContainer, sectionYCompact } from "../layout/patterns"
 import { Reveal } from "./Reveal"
 
-const imgWrap = "relative w-full overflow-hidden bg-neutral-100"
+const imgWrap = "relative w-full overflow-hidden bg-kp-wash"
 const imgClass =
   "h-full w-full object-cover min-h-[14rem] sm:min-h-[16rem] md:min-h-[18rem] lg:min-h-[20rem] xl:min-h-[22rem]"
 
@@ -12,18 +12,19 @@ const EditorialIntro = () => {
   const [a, b, c, d] = editorialIntroImages
 
   return (
-    <section className={`bg-white text-neutral-900 ${sectionYCompact}`}>
+    <section className={`bg-kp-page text-kp-body ${sectionYCompact}`}>
       <div className={pageContainer}>
         <Reveal className="w-full">
+          {/** Quote vertical spacing + horizontal padding; width & font → src/index.css `.editorial-quote:not(.testimonial-quote)` */}
           <div className="flex justify-center px-4 py-16 sm:px-6 sm:py-20 md:py-24 lg:py-28">
-            <blockquote className="editorial-quote">
+            <blockquote className="editorial-signature-quote">
               {t("editorial.headline")}
             </blockquote>
           </div>
         </Reveal>
 
         <Reveal className="mb-10 text-center sm:mb-12 md:mb-14 lg:mb-16">
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-neutral-600 sm:max-w-3xl sm:text-lg md:text-lg lg:text-xl">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-kp-muted sm:max-w-3xl sm:text-lg md:text-lg lg:text-xl">
             {t("editorial.body")}
           </p>
         </Reveal>

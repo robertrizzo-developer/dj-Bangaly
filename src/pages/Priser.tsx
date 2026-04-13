@@ -12,7 +12,7 @@ const Priser = () => {
     <>
       <ServicesOverview />
       <section
-        className={`${sectionY} bg-white`}
+        className={`${sectionY} bg-kp-page`}
         aria-label={t("priser.title")}
       >
         <div className={`${pageContainer} max-w-4xl`}>
