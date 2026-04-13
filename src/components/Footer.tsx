@@ -1,6 +1,9 @@
+import { editorialIntroImages } from "../brollop_portfolio/images"
 import { pageContainer, sectionYCompact } from "../layout/patterns"
 import { useLanguage } from "../i18n/useLanguage"
 import { Reveal } from "./Reveal"
+
+const footerStripImages = editorialIntroImages.slice(0, 4)
 
 const Footer = () => {
   const { t } = useLanguage()
@@ -49,10 +52,10 @@ const Footer = () => {
 
         <Reveal>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-5">
-            {["ig1", "ig2", "ig3", "ig4"].map((id) => (
+            {footerStripImages.map((src) => (
               <img
-                key={id}
-                src={`/src/assets/images/${id}.jpg`}
+                key={src}
+                src={src}
                 alt=""
                 loading="lazy"
                 decoding="async"

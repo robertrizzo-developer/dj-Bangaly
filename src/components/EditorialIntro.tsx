@@ -14,14 +14,18 @@ const EditorialIntro = () => {
   return (
     <section className={`bg-white text-neutral-900 ${sectionYCompact}`}>
       <div className={pageContainer}>
+        <Reveal className="w-full">
+          <div className="flex justify-center px-4 py-16 sm:px-6 sm:py-20 md:py-24 lg:py-28">
+            <blockquote className="editorial-quote">
+              {t("editorial.headline")}
+            </blockquote>
+          </div>
+        </Reveal>
+
         <Reveal className="mb-10 text-center sm:mb-12 md:mb-14 lg:mb-16">
-          <h2 className="text-3xl font-light leading-tight tracking-wide sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl">
-            {t("editorial.line1")}
-            <br />
-            {t("editorial.line2")}
-            <br />
-            {t("editorial.line3")}
-          </h2>
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-neutral-600 sm:max-w-3xl sm:text-lg md:text-lg lg:text-xl">
+            {t("editorial.body")}
+          </p>
         </Reveal>
 
         <div className="flex flex-col items-center gap-10 sm:gap-12 md:gap-14 lg:gap-16">
@@ -74,12 +78,6 @@ const EditorialIntro = () => {
                 </div>
               ) : null}
             </div>
-          </Reveal>
-
-          <Reveal className="mx-auto w-full max-w-prose px-1 sm:px-0">
-            <p className="text-center text-base leading-relaxed text-neutral-600 sm:text-lg md:text-lg lg:text-xl">
-              {t("editorial.body")}
-            </p>
           </Reveal>
         </div>
       </div>

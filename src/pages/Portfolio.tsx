@@ -1,11 +1,17 @@
+import { useMemo } from "react"
 import ImageGrid from "../components/gallery/ImageGrid"
-import { portfolioImages } from "../brollop_portfolio/images"
+import { getImagesByFolder } from "../brollop_portfolio/imageSources"
 import { useLanguage } from "../i18n/useLanguage"
 import { belowNav, pageContainer } from "../layout/patterns"
 import { Reveal } from "../components/Reveal"
+import { shuffleImages } from "../utils/shuffleImages"
 
 const Portfolio = () => {
   const { t } = useLanguage()
+  const images = useMemo(
+    () => shuffleImages(getImagesByFolder("portfolio")),
+    [],
+  )
 
   return (
     <>
@@ -21,7 +27,7 @@ const Portfolio = () => {
           </Reveal>
         </div>
       </section>
-      <ImageGrid images={portfolioImages} />
+      <ImageGrid images={images} />
     </>
   )
 }

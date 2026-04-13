@@ -9,9 +9,7 @@ export type TranslationTree = {
   }
   hero: { tagline: string }
   editorial: {
-    line1: string
-    line2: string
-    line3: string
+    headline: string
     body: string
   }
   storyCard: { viewStory: string }
@@ -79,16 +77,14 @@ export const translations: Record<Locale, TranslationTree> = {
     },
     hero: { tagline: "Bröllopsfotografering" },
     editorial: {
-      line1: "fantastisk",
-      line2: "harmonisk",
-      line3: "fotografering",
-      body: "Kolaco Rizzo fångar kärlekshistorier med ett naturligt, romantiskt och redaktionellt uttryck. Från intima vigslar till destination weddings berättas varje historia med omsorg och konstnärlighet.",
+      headline: "Detta är en fin quote som betyder mycket",
+      body: "Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer.",
     },
     storyCard: { viewStory: "Se berättelsen" },
     story: { back: "Tillbaka" },
     stories: {
       kevinEmilia: {
-        title: "Bröllop i Nacka Kyrka",
+        title: "Bröllop i Nacka Kyrka", 
         couple: "KEVIN + EMILIA",
         intro:
           "Ett bröllop fyllt av värme, detaljer och ögonblick som förtjänar att minnas.",
@@ -170,9 +166,8 @@ export const translations: Record<Locale, TranslationTree> = {
     },
     hero: { tagline: "Wedding photography" },
     editorial: {
-      line1: "fabulous",
-      line2: "harmonious",
-      line3: "photography",
+      headline:
+        "This is a beautiful sentiment—one that lingers long after the day is done.",
       body: "Kolaco Rizzo captures love stories with a natural, romantic, and editorial approach. From intimate ceremonies to destination weddings, every story is told with intention and artistry.",
     },
     storyCard: { viewStory: "View story" },

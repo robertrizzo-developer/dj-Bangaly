@@ -10,6 +10,7 @@ import {
   isPackageId,
   packageTitle,
 } from "../data/pricing"
+import { homeHeroImage } from "../brollop_portfolio/images"
 
 type FormFields = {
   name: string
@@ -29,8 +30,7 @@ const initialForm: FormFields = {
 
 const CONTACT_EMAIL = "kolacostudio@gmail.com"
 
-const CONTACT_VISUAL_SRC =
-  "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
+const CONTACT_VISUAL_SRC = homeHeroImage
 
 const inputClassName =
   "min-h-12 w-full rounded-none border-0 border-b border-neutral-300 bg-transparent px-1 py-3 text-base text-neutral-900 placeholder:text-neutral-400 transition-colors focus:border-neutral-900 focus:outline-none focus:ring-0 md:min-h-11 md:text-sm"

@@ -10,9 +10,56 @@
 }
 */
 
+/* The Coastal — add WOFF2 under /public/fonts (either filename works) */
+@font-face {
+  font-family: "The Coastal";
+  src:
+    url("/fonts/the-coastal.woff2") format("woff2"),
+    url("/fonts/TheCoastal-Regular.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Same file for italic requests so the browser can apply an oblique/signature slant when no separate italic exists */
+@font-face {
+  font-family: "The Coastal";
+  src:
+    url("/fonts/the-coastal.woff2") format("woff2"),
+    url("/fonts/TheCoastal-Regular.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "Modern Symphony Serif", "Cormorant Garamond Variable",
     "Cormorant Garamond", Georgia, ui-serif, serif;
+}
+
+@layer components {
+  /**
+   * Homepage hero quote — luxury signature / editorial (Mallory-style).
+   * All typography here is intentional: avoids Tailwind font-serif / font-light on the element.
+   */
+  blockquote.editorial-signature-quote {
+    font-family: "The Coastal", Georgia, "Times New Roman", serif;
+    font-weight: 200;
+    font-style: italic;
+    /* Prefer real italic face; allow synthetic oblique only for style, not faux bold */
+    font-synthesis: style;
+    letter-spacing: -0.035em;
+    line-height: 1.95;
+    color: rgb(38 38 38 / 0.78);
+    font-size: clamp(1.7rem, 4.5vw, 2.55rem);
+    text-align: center;
+    text-wrap: balance;
+    margin: 0 auto;
+    max-width: min(40rem, 100%);
+    padding-inline: 0.5rem;
+    -webkit-font-smoothing: antialiased;
+    transform: skewX(-0.35deg);
+  }
 }
 
 @layer base {
@@ -37,9 +84,21 @@
     @apply font-serif text-xl font-light tracking-wide text-neutral-900 md:text-2xl;
   }
 
-  blockquote {
-    @apply font-serif text-lg font-light italic leading-relaxed text-neutral-700 md:text-xl lg:text-2xl;
-  }
+.editorial-quote {
+  font-family: "The Coastal", cursive !important;
+  font-weight: 200 !important;
+  font-style: normal;
+
+  font-size: clamp(2.2rem, 2vw, 2.6rem);
+  line-height: 1.9;
+
+  letter-spacing: -0.02em;
+
+  color: rgba(30, 30, 30, 0.85);
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 
   .text-caption,
   caption {

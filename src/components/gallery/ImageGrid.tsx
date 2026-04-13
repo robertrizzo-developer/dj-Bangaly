@@ -28,7 +28,7 @@ const ImageGrid = ({ images }: ImageGridProps) => {
       <div className={pageContainer}>
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-5 md:gap-6 lg:max-w-7xl lg:gap-8">
           {images.map((img, index) => (
-            <div key={img} className={portfolioCellClass(index)}>
+            <div key={`${index}-${img}`} className={portfolioCellClass(index)}>
               <OptimizedImage
                 src={img}
                 alt=""

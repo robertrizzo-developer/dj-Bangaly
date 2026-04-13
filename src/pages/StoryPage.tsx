@@ -1,16 +1,14 @@
+import { useMemo } from "react"
 import { useParams } from "react-router-dom"
-import {
-  galleryImagesForSlug,
-  storyHeroBySlug,
-  storyImagesBySlug,
-  type StorySlug,
-} from "../brollop_portfolio/images"
+import { getImagesByFolder, type StorySlug } from "../brollop_portfolio/imageSources"
+import { storyHeroBySlug, storyImagesBySlug } from "../brollop_portfolio/images"
 import { useLanguage } from "../i18n/useLanguage"
 import { storyTranslationKey } from "../i18n/storyMeta"
 import { pageContainer, belowNav, sectionY } from "../layout/patterns"
 import { OptimizedImage } from "../components/OptimizedImage"
 import { Reveal } from "../components/Reveal"
 import { StoryBackControl } from "../components/story/StoryBackControl"
+import { shuffleImages } from "../utils/shuffleImages"
 
 function isStorySlug(s: string | undefined): s is StorySlug {
   return s === "kevin-emilia" || s === "lova-markus"
@@ -36,6 +34,11 @@ const StoryPage = () => {
   const { slug } = useParams()
   const { t } = useLanguage()
 
+  const shuffledGallery = useMemo(() => {
+    if (!isStorySlug(slug)) return []
+    return shuffleImages(getImagesByFolder(slug))
+  }, [slug])
+
   if (!isStorySlug(slug) || !storyImagesBySlug[slug].length) {
     return (
       <>
@@ -54,7 +57,7 @@ const StoryPage = () => {
   const couple = t(`${prefix}.couple`)
   const intro = t(`${prefix}.intro`)
   const heroSrc = storyHeroBySlug[slug]
-  const gallery = galleryImagesForSlug(slug)
+  const gallery = shuffledGallery
 
   return (
     <article>
@@ -95,7 +98,7 @@ const StoryPage = () => {
           <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-12 md:gap-6 lg:gap-8">
             {gallery.map((src, galleryIndex) => (
               <div
-                key={src}
+                key={`${galleryIndex}-${src}`}
                 className={storyGalleryCellClass(galleryIndex)}
               >
                 <OptimizedImage
