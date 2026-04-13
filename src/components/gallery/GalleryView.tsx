@@ -14,10 +14,18 @@ const GalleryView = () => {
           <h1 className="mb-6 text-2xl font-light tracking-wide sm:mb-8 sm:text-3xl md:text-4xl lg:mb-10">
             {t("gallery.title")} {id ? `· ${id}` : ""}
           </h1>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-5 lg:gap-6">
-            <div className="aspect-[4/3] bg-neutral-200 sm:aspect-square" />
-            <div className="aspect-[4/3] bg-neutral-200 sm:aspect-square" />
-            <div className="aspect-[4/3] bg-neutral-200 sm:aspect-square sm:col-span-2 md:col-span-1" />
+
+          {/* CLEAN 2-COLUMN GRID */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 lg:gap-6">
+            
+            <div className="aspect-[4/5] bg-neutral-200" />
+            <div className="aspect-[4/5] bg-neutral-200" />
+
+            <div className="aspect-[3/4] bg-neutral-200" />
+            <div className="aspect-[5/4] bg-neutral-200" />
+
+            <div className="aspect-[16/9] bg-neutral-200" />
+
           </div>
         </Reveal>
       </div>

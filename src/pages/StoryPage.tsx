@@ -4,30 +4,14 @@ import { getImagesByFolder, type StorySlug } from "../brollop_portfolio/imageSou
 import { storyHeroBySlug, storyImagesBySlug } from "../brollop_portfolio/images"
 import { useLanguage } from "../i18n/useLanguage"
 import { storyTranslationKey } from "../i18n/storyMeta"
+import { GalleryGrid } from "../components/gallery/GalleryGrid"
 import { pageContainer, belowNav, sectionY } from "../layout/patterns"
-import { OptimizedImage } from "../components/OptimizedImage"
 import { Reveal } from "../components/Reveal"
 import { StoryBackControl } from "../components/story/StoryBackControl"
 import { shuffleImages } from "../utils/shuffleImages"
 
 function isStorySlug(s: string | undefined): s is StorySlug {
   return s === "kevin-emilia" || s === "lova-markus"
-}
-
-/** Editorial mosaic: varied spans and aspects; images use object-contain in cells. */
-function storyGalleryCellClass(index: number): string {
-  const r = index % 8
-  const patterns = [
-    "md:col-span-7 aspect-[3/4]",
-    "md:col-span-5 aspect-[5/4]",
-    "md:col-span-5 aspect-[3/4]",
-    "md:col-span-7 aspect-[3/2]",
-    "md:col-span-4 aspect-square",
-    "md:col-span-4 aspect-[4/5]",
-    "md:col-span-4 aspect-[3/2]",
-    "md:col-span-12 aspect-[12/5]",
-  ]
-  return `relative overflow-hidden ${patterns[r] ?? patterns[0]}`
 }
 
 const StoryPage = () => {
@@ -94,24 +78,8 @@ const StoryPage = () => {
       </section>
 
       <section className={`${sectionY} bg-neutral-50`}>
-        <div className={`${pageContainer} max-w-6xl`}>
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-12 md:gap-6 lg:gap-8">
-            {gallery.map((src, galleryIndex) => (
-              <div
-                key={`${galleryIndex}-${src}`}
-                className={storyGalleryCellClass(galleryIndex)}
-              >
-                <OptimizedImage
-                  src={src}
-                  alt=""
-                  wrapperClassName="absolute inset-0 overflow-hidden"
-                  className=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            ))}
-          </div>
+        <div className={pageContainer}>
+          <GalleryGrid images={gallery} />
         </div>
       </section>
     </article>
