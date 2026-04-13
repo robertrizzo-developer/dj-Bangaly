@@ -1,9 +1,9 @@
 /**
  * Shared responsive layout tokens (mobile-first).
- * Breakpoints: default → md (tablet) → lg (laptop) → xl (large).
+ * Breakpoints: default → sm → md (tablet) → lg (laptop) → xl → 2xl (large desktop).
  */
 export const pageContainer =
-  "mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12"
+  "mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:max-w-[min(90rem,100%)] 2xl:px-16"
 
 /** Vertical padding for sections below the hero / mid-page (no extra top offset). */
 export const sectionY =

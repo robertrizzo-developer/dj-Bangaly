@@ -67,15 +67,15 @@ const EditorialIntro = () => {
                 </div>
               ) : null}
               {d ? (
-                <div className={`${imgWrap} md:col-span-2`}>
-                  <img
-                    src={d}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className={`${imgClass} aspect-[21/9] sm:aspect-[2/1] md:aspect-[21/9] md:min-h-[14rem] lg:min-h-[16rem]`}
-                  />
-                </div>
+                <div className={`${imgWrap} md:col-span-2 aspect-[4/6] overflow-hidden`}>
+              <img
+                src={d}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
               ) : null}
             </div>
           </Reveal>
