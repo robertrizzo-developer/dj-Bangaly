@@ -27,6 +27,9 @@ const HeroIntro = () => {
           <p className="text-s font-bold uppercase tracking-[0.35em] text-white/90 sm:text-sm md:text-base">
             {t("hero.tagline")}
           </p>
+          <blockquote className="editorial-signature-quote !text-[#d4c5b0] pt-4 sm:pt-6">
+            {t("hero.quote")}
+          </blockquote>
         </div>
       </div>
     </section>

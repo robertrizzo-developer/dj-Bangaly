@@ -47,6 +47,8 @@
   --color-kp-subtle: #958a7e;
   --color-kp-border: #d8cfc3;
   --color-kp-cta: #2a221c;
+  --color-kp-btn: #9e8e7e;
+  --color-kp-btn-hover: #867566;
 }
 
 @layer components {

@@ -10,13 +10,13 @@ const FeaturedStories = () => {
   return (
     <section className={sectionY}>
       <div className={pageContainer}>
-        <RevealStagger className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:gap-10 xl:gap-12">
+        <RevealStagger className="grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-12 lg:gap-14 xl:gap-16">
           {featuredSlugs.map((slug) => {
             const prefix = storyTranslationKey(slug)
             return (
               <div
                 key={slug}
-                className="w-full min-w-0 py-2 sm:py-3 md:py-4"
+                className="w-full min-w-0 py-4 sm:py-6 md:py-8"
               >
                 <StoryCard
                   image={storyHeroBySlug[slug]}

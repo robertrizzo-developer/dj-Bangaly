@@ -7,7 +7,7 @@ export type TranslationTree = {
     pricing: string
     contact: string
   }
-  hero: { tagline: string }
+  hero: { tagline: string; quote: string }
   editorial: {
     headline: string
     body: string
@@ -75,7 +75,10 @@ export const translations: Record<Locale, TranslationTree> = {
       pricing: "Priser",
       contact: "Kontakt",
     },
-    hero: { tagline: "Bröllopsfotografering" },
+    hero: {
+      tagline: "Bröllopsfotograf",
+      quote: "Varje kärlekshistoria förtjänar att berättas",
+    },
     editorial: {
       headline: "Detta är en fin quote som betyder mycket",
       body: "Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer.",
@@ -164,7 +167,10 @@ export const translations: Record<Locale, TranslationTree> = {
       pricing: "Pricing",
       contact: "Contact",
     },
-    hero: { tagline: "Wedding photography" },
+    hero: {
+      tagline: "Wedding photographer",
+      quote: "Every love story deserves to be told",
+    },
     editorial: {
       headline:
         "This is a beautiful sentiment—one that lingers long after the day is done.",

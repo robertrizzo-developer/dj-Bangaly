@@ -49,7 +49,7 @@ export function PricingSection({
             </p>
           )}
 
-          <div className="mt-10 space-y-6 text-left sm:mt-12 sm:space-y-7 md:mt-14">
+          <div className="mt-10 space-y-6 text-center sm:mt-12 sm:space-y-7 md:mt-14">
             {paragraphs.map((p, i) => (
               <p
                 key={i}

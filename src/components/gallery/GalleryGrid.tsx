@@ -23,6 +23,7 @@ type EditorialRow =
       type: "pair"
       left: string
       right: string
+      variant: number
       leftIndex: number
       rightIndex: number
     }
@@ -32,6 +33,7 @@ type EditorialRow =
 function buildEditorialRows(images: readonly string[]): EditorialRow[] {
   const rows: EditorialRow[] = []
   let i = 0
+  let pairVariant = 0
 
   while (i < images.length) {
     const nextIsHero = rows.length % 3 === 2
@@ -51,9 +53,11 @@ function buildEditorialRows(images: readonly string[]): EditorialRow[] {
         type: "pair",
         left: images[i]!,
         right: images[i + 1]!,
+        variant: pairVariant % 2,
         leftIndex: i,
         rightIndex: i + 1,
       })
+      pairVariant += 1
       i += 2
     } else {
       rows.push({
@@ -68,20 +72,22 @@ function buildEditorialRows(images: readonly string[]): EditorialRow[] {
   return rows
 }
 
-/** Phone → tablet → laptop → xl: column count and gaps scale; items-start avoids stretching mismatched heights. */
-const rowGrid =
-  "grid w-full grid-cols-1 items-start gap-2 sm:grid-cols-2 sm:gap-x-2.5 sm:gap-y-2.5 md:gap-x-3 md:gap-y-3 lg:gap-x-4 lg:gap-y-4 xl:gap-x-5 xl:gap-y-5 2xl:gap-x-6 2xl:gap-y-6"
+const rowGridBase =
+  "grid w-full grid-cols-1 items-start gap-3 sm:gap-x-4 sm:gap-y-4 md:gap-x-5 md:gap-y-5 lg:gap-x-6 lg:gap-y-6 xl:gap-x-7 xl:gap-y-7 2xl:gap-x-8 2xl:gap-y-8"
+
+const pairGridA = `${rowGridBase} sm:grid-cols-[3fr_2fr]`
+const pairGridB = `${rowGridBase} sm:grid-cols-[2fr_3fr]`
+const heroGrid = `${rowGridBase} sm:grid-cols-1`
 
 const stackOuter =
-  "flex w-full flex-col gap-2 sm:gap-2.5 md:gap-3 lg:gap-4 xl:gap-5 2xl:gap-6"
+  "flex w-full flex-col gap-3 sm:gap-4 md:gap-5 lg:gap-6 xl:gap-7 2xl:gap-8"
 
 const cell = "group relative min-w-0 w-full"
 
 /**
  * Shared gallery: portfolio + story pages.
- * Pair / hero rhythm unchanged; images use intrinsic height so spacing comes from the
- * photo itself (no large empty bands inside fixed aspect boxes). Responsive gaps scale
- * from phone through 2xl.
+ * Pair / hero rhythm with asymmetric column ratios (3fr/2fr alternating)
+ * for an organic editorial feel. Responsive gaps scale from phone through 2xl.
  */
 export function GalleryGrid({ images }: GalleryGridProps) {
   const rows = buildEditorialRows(images)
@@ -91,8 +97,8 @@ export function GalleryGrid({ images }: GalleryGridProps) {
       {rows.map((row, ri) => {
         if (row.type === "hero") {
           return (
-            <div key={`row-${ri}-hero`} className={rowGrid}>
-              <div className={`${cell} sm:col-span-2`}>
+            <div key={`row-${ri}-hero`} className={heroGrid}>
+              <div className={cell}>
                 <OptimizedImage
                   src={row.src}
                   alt=""
@@ -106,9 +112,9 @@ export function GalleryGrid({ images }: GalleryGridProps) {
 
         if (row.type === "single") {
           return (
-            <div key={`row-${ri}-single`} className={rowGrid}>
+            <div key={`row-${ri}-single`} className={heroGrid}>
               <div
-                className={`${cell} sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-[42rem] 2xl:max-w-[48rem]`}
+                className={`${cell} mx-auto w-full max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-[42rem] 2xl:max-w-[48rem]`}
               >
                 <OptimizedImage
                   src={row.src}
@@ -121,8 +127,10 @@ export function GalleryGrid({ images }: GalleryGridProps) {
           )
         }
 
+        const gridClass = row.variant === 0 ? pairGridA : pairGridB
+
         return (
-          <div key={`row-${ri}-pair`} className={rowGrid}>
+          <div key={`row-${ri}-pair`} className={gridClass}>
             <div className={cell}>
               <OptimizedImage
                 src={row.left}

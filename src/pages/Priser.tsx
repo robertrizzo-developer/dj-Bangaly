@@ -11,6 +11,7 @@ const Priser = () => {
   return (
     <>
       <ServicesOverview />
+      <ProcessSteps />
       <section
         className={`${sectionY} bg-kp-page`}
         aria-label={t("priser.title")}
@@ -27,7 +28,6 @@ const Priser = () => {
           ))}
         </div>
       </section>
-      <ProcessSteps />
     </>
   )
 }
