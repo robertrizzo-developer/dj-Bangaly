@@ -154,15 +154,36 @@ const Contact = () => {
     }
   }
 
-  const handlePackageChange = (value: string) => {
-    setForm((prev) => {
-      const next: FormFields = { ...prev, package: value }
-      if (value && isPackageId(value) && !prev.message.trim()) {
-        next.message = interestMessage(value, locale)
-      }
+const handlePackageChange = (value: string) => {
+  setForm((prev) => {
+    const next: FormFields = { ...prev, package: value }
+
+    // 👉 om användaren väljer "ingen"
+    if (!value) {
+      next.package = ""
+      next.message = "" // eller behåll om du vill
       return next
-    })
-  }
+    }
+
+    if (isPackageId(value)) {
+      const newInterest = interestMessage(value, locale)
+
+      const prevInterest =
+        prev.package && isPackageId(prev.package)
+          ? interestMessage(prev.package, locale)
+          : ""
+
+      const isOldInterest =
+        prev.message.trim() === prevInterest.trim()
+
+      if (isOldInterest || !prev.message.trim()) {
+        next.message = newInterest
+      }
+    }
+
+    return next
+  })
+}
 
   return (
     <section
