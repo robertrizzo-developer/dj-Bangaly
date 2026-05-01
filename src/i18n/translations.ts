@@ -77,10 +77,10 @@ export const translations: Record<Locale, TranslationTree> = {
     },
     hero: {
       tagline: "Bröllopsfotograf",
-      quote: "Varje kärlekshistoria förtjänar att berättas",
+      quote: "En dag ni minns. Precis som den var.",
     },
     editorial: {
-      headline: "Detta är en fin quote som betyder mycket",
+      headline: "En dag ni minns. Precis som den var.",
       body: "Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer.",
     },
     storyCard: { viewStory: "Se berättelsen" },
@@ -101,7 +101,7 @@ export const translations: Record<Locale, TranslationTree> = {
     },
     storyNotFound: "Berättelsen hittades inte.",
     testimonial: {
-      quote: "“Det här var den bästa upplevelsen vi kunnat önska oss.”",
+      quote: "“En dag ni minns. Precis som den var.”",
     },
     cta: {
       title: "Ska vi berätta er historia?",
@@ -169,7 +169,7 @@ export const translations: Record<Locale, TranslationTree> = {
     },
     hero: {
       tagline: "Wedding photographer",
-      quote: "Every love story deserves to be told",
+      quote: "A day you'll remember. Just as it was.",
     },
     editorial: {
       headline:
