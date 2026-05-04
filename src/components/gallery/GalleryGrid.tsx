@@ -1,10 +1,11 @@
-import type { ImgHTMLAttributes } from "react"
+import type { ImgHTMLAttributes, ReactNode } from "react"
 import { OptimizedImage } from "../OptimizedImage"
 
 export type GalleryGridProps = {
   images: string[]
 }
 
+/** Max image size; `lg:` allows taller display on large screens (less empty under short sides). */
 function imgProps(globalIndex: number): {
   loading: ImgHTMLAttributes<HTMLImageElement>["loading"]
   decoding: ImgHTMLAttributes<HTMLImageElement>["decoding"]
@@ -13,7 +14,9 @@ function imgProps(globalIndex: number): {
   return {
     loading: globalIndex < 3 ? "eager" : "lazy",
     decoding: "async",
-    className: "opacity-100 transition-opacity duration-500 ease-out group-hover:opacity-90",
+    className:
+      "opacity-100 transition-opacity duration-500 ease-out group-hover:opacity-90 " +
+      "max-h-[667px] max-w-[448px] lg:max-h-[min(76vh,720px)]",
   }
 }
 
@@ -72,59 +75,78 @@ function buildEditorialRows(images: readonly string[]): EditorialRow[] {
   return rows
 }
 
+/** Hero / single: top-aligned */
 const rowGridBase =
-  "grid w-full grid-cols-1 items-start gap-6 sm:gap-x-8 sm:gap-y-8 md:gap-x-10 md:gap-y-10 lg:gap-x-12 lg:gap-y-12 xl:gap-x-14 xl:gap-y-14 2xl:gap-x-16 2xl:gap-y-16"
+  "grid w-full grid-cols-1 items-start gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-8 md:gap-x-10 md:gap-y-10 lg:gap-x-12 lg:gap-y-12 xl:gap-x-14 xl:gap-y-14 2xl:gap-x-16 2xl:gap-y-16"
 
-const pairGridA = `${rowGridBase} sm:grid-cols-[7fr_3fr]`
-const pairGridB = `${rowGridBase} sm:grid-cols-[3fr_7fr]`
+/** Pair rows: stretch so both columns share row height (reduces gap under the shorter image). */
+const pairRowBase =
+  "grid w-full grid-cols-1 items-stretch gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-8 md:gap-x-10 md:gap-y-10 lg:gap-x-12 lg:gap-y-12 xl:gap-x-14 xl:gap-y-14 2xl:gap-x-16 2xl:gap-y-16"
+
+const pairGridA = `${pairRowBase} sm:grid-cols-[4fr_3fr]`
+const pairGridB = `${pairRowBase} sm:grid-cols-[3fr_4fr]`
 const heroGrid = `${rowGridBase} sm:grid-cols-1`
 
 const stackOuter =
-  "flex w-full flex-col gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-14 2xl:gap-16"
+  "flex w-full flex-col gap-8 sm:gap-10 md:gap-12 lg:gap-14 xl:gap-16 2xl:gap-20"
 
 const cell = "group relative min-w-0 w-full"
 
-const offsetUp = "sm:mt-6 md:mt-10 lg:mt-14"
-const offsetNone = ""
+/** Pair cells fill row height from sm+ */
+const pairCell = `${cell} sm:h-full`
+
+/** Wrapper so intrinsic image can use column height (with object-contain). */
+const pairImageWrapper = "flex h-full min-h-0 w-full items-center justify-center"
+
+/** Two max image widths (448px) + largest column gap (2xl gap-x-16) */
+const galleryContentMax = "mx-auto w-full max-w-[960px]"
 
 /**
- * Mobile sizing: alternate between full-width, ~85%, and ~75% to break
- * the monotonous single-column stack. Applies only below sm breakpoint.
+ * Minimum frame height — bump `lg:` / `xl:` / `2xl:` for taller “smallest” images on large screens.
+ * (Max on `<img>` is in `imgProps`; pair rows also use stretch + `pairImageWrapper` to fill row height.)
  */
-const mobileSize = (globalIndex: number): string => {
-  const pattern = globalIndex % 4
-  switch (pattern) {
-    case 0: return "w-full"
-    case 1: return "w-[85%] ml-auto"
-    case 2: return "w-full"
-    case 3: return "w-[80%]"
-    default: return "w-full"
-  }
+const galleryImageFrame =
+  "mx-auto flex w-full min-w-0 flex-col items-center justify-center " +
+  "min-w-[min(100%,280px)] min-h-[min(380px,82dvh)] " +
+  "sm:min-w-[300px] sm:min-h-[412px] md:min-w-[328px] md:min-h-[440px] " +
+  "lg:min-h-[500px] xl:min-h-[540px] 2xl:min-h-[560px]"
+
+function GalleryImageFrame({
+  children,
+  stretch,
+}: {
+  children: ReactNode
+  /** When true, frame fills stretched grid cell (pair rows). */
+  stretch?: boolean
+}) {
+  const stretchCls = stretch ? " sm:h-full min-h-0" : ""
+  return <div className={`${galleryImageFrame}${stretchCls}`.trim()}>{children}</div>
 }
+
+const mobileSize = () => "w-full"
 
 /**
  * Shared gallery: portfolio + story pages.
- * Pair / hero rhythm with asymmetric column ratios (3fr/2fr alternating)
- * for an organic editorial feel. Responsive gaps scale from phone through 2xl.
- * Subtle vertical offsets on pair rows avoid perfect alignment.
- * Mobile uses alternating widths for visual variety.
+ * Pair rows use items-stretch + full-height wrappers so short images grow with the row.
  */
 export function GalleryGrid({ images }: GalleryGridProps) {
   const rows = buildEditorialRows(images)
 
   return (
-    <div className={`w-full ${stackOuter}`}>
+    <div className={`${galleryContentMax} ${stackOuter}`}>
       {rows.map((row, ri) => {
         if (row.type === "hero") {
           return (
             <div key={`row-${ri}-hero`} className={heroGrid}>
-              <div className={`${cell} ${mobileSize(row.index)} sm:w-full`}>
-                <OptimizedImage
-                  src={row.src}
-                  alt=""
-                  layout="intrinsic"
-                  {...imgProps(row.index)}
-                />
+              <div className={`${cell} ${mobileSize()} sm:w-full`}>
+                <GalleryImageFrame>
+                  <OptimizedImage
+                    src={row.src}
+                    alt=""
+                    layout="intrinsic"
+                    {...imgProps(row.index)}
+                  />
+                </GalleryImageFrame>
               </div>
             </div>
           )
@@ -134,40 +156,46 @@ export function GalleryGrid({ images }: GalleryGridProps) {
           return (
             <div key={`row-${ri}-single`} className={heroGrid}>
               <div
-                className={`${cell} ${mobileSize(row.index)} sm:w-full mx-auto max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-[42rem] 2xl:max-w-[48rem]`}
+                className={`${cell} ${mobileSize()} sm:w-full mx-auto max-w-full`}
               >
-                <OptimizedImage
-                  src={row.src}
-                  alt=""
-                  layout="intrinsic"
-                  {...imgProps(row.index)}
-                />
+                <GalleryImageFrame>
+                  <OptimizedImage
+                    src={row.src}
+                    alt=""
+                    layout="intrinsic"
+                    {...imgProps(row.index)}
+                  />
+                </GalleryImageFrame>
               </div>
             </div>
           )
         }
 
         const gridClass = row.variant === 0 ? pairGridA : pairGridB
-        const rightOffset = row.variant === 0 ? offsetUp : offsetNone
-        const leftOffset = row.variant === 0 ? offsetNone : offsetUp
 
         return (
           <div key={`row-${ri}-pair`} className={gridClass}>
-            <div className={`${cell} ${mobileSize(row.leftIndex)} sm:w-full ${leftOffset}`}>
-              <OptimizedImage
-                src={row.left}
-                alt=""
-                layout="intrinsic"
-                {...imgProps(row.leftIndex)}
-              />
+            <div className={`${pairCell} ${mobileSize()} sm:w-full`}>
+              <GalleryImageFrame stretch>
+                <OptimizedImage
+                  src={row.left}
+                  alt=""
+                  layout="intrinsic"
+                  wrapperClassName={pairImageWrapper}
+                  {...imgProps(row.leftIndex)}
+                />
+              </GalleryImageFrame>
             </div>
-            <div className={`${cell} ${mobileSize(row.rightIndex)} sm:w-full ${rightOffset}`}>
-              <OptimizedImage
-                src={row.right}
-                alt=""
-                layout="intrinsic"
-                {...imgProps(row.rightIndex)}
-              />
+            <div className={`${pairCell} ${mobileSize()} sm:w-full`}>
+              <GalleryImageFrame stretch>
+                <OptimizedImage
+                  src={row.right}
+                  alt=""
+                  layout="intrinsic"
+                  wrapperClassName={pairImageWrapper}
+                  {...imgProps(row.rightIndex)}
+                />
+              </GalleryImageFrame>
             </div>
           </div>
         )

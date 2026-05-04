@@ -52,7 +52,7 @@ export function OptimizedImage({
         alt={alt}
         loading={loading}
         decoding={decoding}
-        className={`block h-auto w-full max-w-full object-contain object-center ${imgExtras}`.trim()}
+        className={`mx-auto block h-auto w-auto max-h-full max-w-full object-contain object-center ${imgExtras}`.trim()}
       />
     </div>
   )
