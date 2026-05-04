@@ -25,7 +25,7 @@ const ScrollToTopButton = () => {
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-kp-page/95 text-kp-heading text-lg shadow-md backdrop-blur transition hover:scale-105 hover:bg-kp-cta hover:text-white md:h-11 md:w-11">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-kp-btn text-lg text-white shadow-md backdrop-blur transition hover:scale-105 hover:bg-kp-btn-hover md:h-14 md:w-14 md:text-xl lg:h-16 lg:w-16 lg:text-2xl">
         ↑
       </span>
     </button>

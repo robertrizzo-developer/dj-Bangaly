@@ -17,7 +17,7 @@ const ProcessSteps = () => {
       <div className={`${pageContainer} max-w-2xl space-y-8 sm:space-y-9 md:space-y-10 lg:max-w-3xl`}>
         {steps.map(({ titleKey, bodyKey }) => (
           <Reveal key={titleKey}>
-            <div className="space-y-2 text-center sm:text-left">
+            <div className="space-y-2 text-center">
               <h3 className="text-base font-light sm:text-lg">
                 {t(titleKey)}
               </h3>

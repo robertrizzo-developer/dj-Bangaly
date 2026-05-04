@@ -5,7 +5,7 @@ import { storyHeroBySlug, storyImagesBySlug } from "../brollop_portfolio/images"
 import { useLanguage } from "../i18n/useLanguage"
 import { storyTranslationKey } from "../i18n/storyMeta"
 import { GalleryGrid } from "../components/gallery/GalleryGrid"
-import { pageContainer, belowNav, sectionY } from "../layout/patterns"
+import { pageContainer, galleryContainer, belowNav, sectionY } from "../layout/patterns"
 import { Reveal } from "../components/Reveal"
 import { StoryBackControl } from "../components/story/StoryBackControl"
 import { shuffleImages } from "../utils/shuffleImages"
@@ -57,11 +57,11 @@ const StoryPage = () => {
         />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/25 px-4 text-center text-white sm:px-6 md:px-8">
-          <h1 className="max-w-4xl text-3xl font-light leading-tight tracking-wide sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="max-w-4xl text-3xl font-light leading-tight tracking-wide text-white sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
             {title}
           </h1>
 
-          <p className="mt-3 text-xs tracking-[0.2em] text-white/90 sm:mt-4 sm:text-sm md:text-base">
+          <p className="mt-3 text-xs tracking-[0.2em] text-white sm:mt-4 sm:text-sm md:text-base">
             {couple}
           </p>
         </div>
@@ -78,7 +78,7 @@ const StoryPage = () => {
       </section>
 
       <section className={`${sectionY} bg-kp-wash`}>
-        <div className={pageContainer}>
+        <div className={galleryContainer}>
           <GalleryGrid images={gallery} />
         </div>
       </section>

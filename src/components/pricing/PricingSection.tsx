@@ -63,7 +63,7 @@ export function PricingSection({
           <div className="mt-12 sm:mt-14 md:mt-16">
             <Link
               to={to}
-              className="inline-flex min-h-12 items-center justify-center border border-kp-cta bg-kp-page px-10 py-3 text-xs font-normal tracking-[0.2em] text-kp-heading transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-kp-cta hover:text-white sm:min-h-[3.25rem] sm:px-12 sm:text-sm"
+              className="inline-flex min-h-12 items-center justify-center bg-kp-btn px-10 py-3 text-xs font-normal tracking-[0.2em] text-white transition-colors hover:bg-kp-btn-hover sm:min-h-[3.25rem] sm:px-12 sm:text-sm"
             >
               {ctaText}
             </Link>

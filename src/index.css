@@ -9,10 +9,10 @@
   font-display: swap;
 }
 
-/* Amsterdam Handwriting — signature quote font */
+/* The Secret — refined signature quote font */
 @font-face {
-  font-family: "Amsterdam Handwriting";
-  src: url("/fonts/AmsterdamHandwriting.ttf") format("truetype");
+  font-family: "The Secret";
+  src: url("/fonts/TheSecret-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -26,65 +26,60 @@
     ui-serif,
     serif;
 
-  /* Signature font — use only for quotes */
-  --font-quote: "Amsterdam Handwriting", Georgia, serif;
+  /* Signature font (The Secret) — use only for quotes */
+  --font-quote: "The Secret", Georgia, serif;
 
   /* Warm editorial palette (Mallory-style: ivory page, brown ink) */
   --color-kp-page: #faf7f2;
   --color-kp-wash: #f2ebe3;
-  --color-kp-heading: #252019;
-  --color-kp-body: #3d332c;
+  --color-kp-heading: #9e8e7e;
+  --color-kp-body: #9e8e7e;
   --color-kp-muted: #6e6358;
   --color-kp-subtle: #958a7e;
   --color-kp-border: #d8cfc3;
-  --color-kp-cta: #2a221c;
+  --color-kp-cta: #9e8e7e;
   --color-kp-btn: #9e8e7e;
   --color-kp-btn-hover: #867566;
 }
 
 @layer components {
   /**
-   * Shared signature-quote base — "The Secret" font.
+   * Shared signature-quote base — "The Secret" (refined pen-like signature).
    * Body copy stays serif. Do not apply to non-quote elements.
+   * No skew, no distortion, no ultra-thin weights.
    */
   blockquote.editorial-signature-quote,
-  .editorial-quote,
-  blockquote.testimonial-quote {
+  .editorial-quote {
     font-family: var(--font-quote);
     font-weight: 400;
     font-style: normal;
-    letter-spacing: 0.04em;
-    line-height: 2.4;
-    color: rgb(45 34 28 / 0.92);
+    letter-spacing: 0.02em;
+    line-height: 2;
+    color: var(--color-kp-btn);
     text-wrap: balance;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    font-feature-settings: "liga" 1, "calt" 1;
+    font-feature-settings: "liga" 1;
   }
 
-  /** Hero quote — largest, most expressive. */
+  /** Hero / editorial signature quote — expressive, centered. */
   blockquote.editorial-signature-quote {
-    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    font-size: clamp(3.6rem, 9vw, 5.6rem);
+    line-height: 1.4;
     text-align: center;
     margin: 0 auto;
-    max-width: min(42rem, 100%);
+    max-width: min(48rem, 100%);
     padding-inline: 0.5rem;
   }
 
   /** Editorial pull quote (mid-page). */
-  .editorial-quote:not(.testimonial-quote) {
-    font-size: clamp(2.4rem, 5vw, 3.2rem);
-    line-height: 2.3;
+  .editorial-quote {
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
+    line-height: 2.1;
     text-align: center;
     margin: 0 auto;
-    max-width: min(44rem, 100%);
+    max-width: min(42rem, 100%);
     padding-inline: 0.5rem;
-  }
-
-  /** Testimonial — slightly more restrained but still generous. */
-  blockquote.testimonial-quote {
-    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
-    line-height: 2.2;
   }
 }
 

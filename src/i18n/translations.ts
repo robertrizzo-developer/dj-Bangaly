@@ -7,7 +7,7 @@ export type TranslationTree = {
     pricing: string
     contact: string
   }
-  hero: { tagline: string; quote: string }
+  hero: { tagline: string; }
   editorial: {
     headline: string
     body: string
@@ -19,7 +19,6 @@ export type TranslationTree = {
     lovaMarkus: { title: string; couple: string; intro: string }
   }
   storyNotFound: string
-  testimonial: { quote: string }
   cta: { title: string; button: string }
   portfolio: { title: string; subtitle: string }
   gallery: { title: string }
@@ -77,7 +76,6 @@ export const translations: Record<Locale, TranslationTree> = {
     },
     hero: {
       tagline: "Bröllopsfotograf",
-      quote: "En dag ni minns. Precis som den var.",
     },
     editorial: {
       headline: "En dag ni minns. Precis som den var.",
@@ -100,9 +98,6 @@ export const translations: Record<Locale, TranslationTree> = {
       },
     },
     storyNotFound: "Berättelsen hittades inte.",
-    testimonial: {
-      quote: "“En dag ni minns. Precis som den var.”",
-    },
     cta: {
       title: "Ska vi berätta er historia?",
       button: "Kontakt",
@@ -169,7 +164,6 @@ export const translations: Record<Locale, TranslationTree> = {
     },
     hero: {
       tagline: "Wedding photographer",
-      quote: "A day you'll remember. Just as it was.",
     },
     editorial: {
       headline:
@@ -193,9 +187,6 @@ export const translations: Record<Locale, TranslationTree> = {
       },
     },
     storyNotFound: "Story not found.",
-    testimonial: {
-      quote: "“This was the best experience we could have wished for.”",
-    },
     cta: {
       title: "Let’s tell your story",
       button: "Contact",

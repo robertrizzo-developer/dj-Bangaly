@@ -73,21 +73,41 @@ function buildEditorialRows(images: readonly string[]): EditorialRow[] {
 }
 
 const rowGridBase =
-  "grid w-full grid-cols-1 items-start gap-3 sm:gap-x-4 sm:gap-y-4 md:gap-x-5 md:gap-y-5 lg:gap-x-6 lg:gap-y-6 xl:gap-x-7 xl:gap-y-7 2xl:gap-x-8 2xl:gap-y-8"
+  "grid w-full grid-cols-1 items-start gap-6 sm:gap-x-8 sm:gap-y-8 md:gap-x-10 md:gap-y-10 lg:gap-x-12 lg:gap-y-12 xl:gap-x-14 xl:gap-y-14 2xl:gap-x-16 2xl:gap-y-16"
 
-const pairGridA = `${rowGridBase} sm:grid-cols-[3fr_2fr]`
-const pairGridB = `${rowGridBase} sm:grid-cols-[2fr_3fr]`
+const pairGridA = `${rowGridBase} sm:grid-cols-[7fr_3fr]`
+const pairGridB = `${rowGridBase} sm:grid-cols-[3fr_7fr]`
 const heroGrid = `${rowGridBase} sm:grid-cols-1`
 
 const stackOuter =
-  "flex w-full flex-col gap-3 sm:gap-4 md:gap-5 lg:gap-6 xl:gap-7 2xl:gap-8"
+  "flex w-full flex-col gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-14 2xl:gap-16"
 
 const cell = "group relative min-w-0 w-full"
+
+const offsetUp = "sm:mt-6 md:mt-10 lg:mt-14"
+const offsetNone = ""
+
+/**
+ * Mobile sizing: alternate between full-width, ~85%, and ~75% to break
+ * the monotonous single-column stack. Applies only below sm breakpoint.
+ */
+const mobileSize = (globalIndex: number): string => {
+  const pattern = globalIndex % 4
+  switch (pattern) {
+    case 0: return "w-full"
+    case 1: return "w-[85%] ml-auto"
+    case 2: return "w-full"
+    case 3: return "w-[80%]"
+    default: return "w-full"
+  }
+}
 
 /**
  * Shared gallery: portfolio + story pages.
  * Pair / hero rhythm with asymmetric column ratios (3fr/2fr alternating)
  * for an organic editorial feel. Responsive gaps scale from phone through 2xl.
+ * Subtle vertical offsets on pair rows avoid perfect alignment.
+ * Mobile uses alternating widths for visual variety.
  */
 export function GalleryGrid({ images }: GalleryGridProps) {
   const rows = buildEditorialRows(images)
@@ -98,7 +118,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
         if (row.type === "hero") {
           return (
             <div key={`row-${ri}-hero`} className={heroGrid}>
-              <div className={cell}>
+              <div className={`${cell} ${mobileSize(row.index)} sm:w-full`}>
                 <OptimizedImage
                   src={row.src}
                   alt=""
@@ -114,7 +134,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
           return (
             <div key={`row-${ri}-single`} className={heroGrid}>
               <div
-                className={`${cell} mx-auto w-full max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-[42rem] 2xl:max-w-[48rem]`}
+                className={`${cell} ${mobileSize(row.index)} sm:w-full mx-auto max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-[42rem] 2xl:max-w-[48rem]`}
               >
                 <OptimizedImage
                   src={row.src}
@@ -128,10 +148,12 @@ export function GalleryGrid({ images }: GalleryGridProps) {
         }
 
         const gridClass = row.variant === 0 ? pairGridA : pairGridB
+        const rightOffset = row.variant === 0 ? offsetUp : offsetNone
+        const leftOffset = row.variant === 0 ? offsetNone : offsetUp
 
         return (
           <div key={`row-${ri}-pair`} className={gridClass}>
-            <div className={cell}>
+            <div className={`${cell} ${mobileSize(row.leftIndex)} sm:w-full ${leftOffset}`}>
               <OptimizedImage
                 src={row.left}
                 alt=""
@@ -139,7 +161,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
                 {...imgProps(row.leftIndex)}
               />
             </div>
-            <div className={cell}>
+            <div className={`${cell} ${mobileSize(row.rightIndex)} sm:w-full ${rightOffset}`}>
               <OptimizedImage
                 src={row.right}
                 alt=""

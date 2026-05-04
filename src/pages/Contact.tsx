@@ -398,7 +398,7 @@ const handlePackageChange = (value: string) => {
 
                 <button
                   type="submit"
-                  className="min-h-12 w-full bg-kp-cta px-6 py-3 text-sm font-normal tracking-wide text-white transition-colors hover:bg-kp-heading sm:text-base md:w-auto md:self-start md:py-3.5"
+                  className="min-h-12 w-full bg-kp-btn px-6 py-3 text-sm font-normal tracking-wide text-white transition-colors hover:bg-kp-btn-hover sm:text-base md:w-auto md:self-start md:py-3.5"
                 >
                   {t("contact.submit")}
                 </button>
