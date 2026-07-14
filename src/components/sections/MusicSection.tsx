@@ -21,7 +21,7 @@ import SpaceCanvas from "../space/SpaceCanvas"
 
 const genreCardClass = (active: boolean, disabled: boolean) =>
   [
-    "flex min-h-24 w-full items-center justify-center border px-4 py-6 text-center transition-all duration-500 sm:min-h-28",
+    "flex min-h-[5.5rem] w-full items-center justify-center border px-5 py-6 text-center transition-all duration-500 sm:min-h-28",
     disabled
       ? "cursor-not-allowed border-brand-border/50 bg-brand-surface/50 text-brand-muted/60"
       : active
@@ -60,14 +60,14 @@ const GenreModules = () => {
 
   return (
     <>
-      <Reveal className="mb-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      <Reveal className="mb-10 grid grid-cols-2 gap-3 sm:mb-12 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
         {STREAMING_LINKS.map((link) => (
           <a
             key={link.id}
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center justify-center border border-brand-border bg-brand-surface px-5 py-2 text-xs font-bold uppercase tracking-[0.15em] text-brand-text transition-colors hover:border-brand-accent hover:text-brand-accent"
+            className="section-link"
           >
             {link.label}
           </a>
@@ -112,7 +112,7 @@ const GenreModules = () => {
                 }
                 onClick={() => handleSelect(genre.id, hasPlaylist)}
               >
-                <span className="text-sm font-bold uppercase tracking-[0.2em] sm:text-base">
+                <span className="text-base font-bold uppercase tracking-[0.16em] sm:text-base sm:tracking-[0.2em]">
                   {title}
                 </span>
               </button>
@@ -134,14 +134,14 @@ const GenreModules = () => {
               } as React.CSSProperties
             }
           >
-            <div className="relative h-44 overflow-hidden sm:h-52 md:h-60">
+            <div className="relative h-52 overflow-hidden sm:h-52 md:h-60">
               <SpaceCanvas theme={panelTheme} />
               <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-brand-bg via-brand-bg/20 to-transparent" />
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center sm:px-6">
-                <p className="text-xs uppercase tracking-[0.2em] text-[var(--genre-accent)] drop-shadow-[0_0_12px_var(--genre-glow)]">
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-5 text-center sm:px-6">
+                <p className="text-[0.65rem] uppercase tracking-[0.18em] text-[var(--genre-accent)] drop-shadow-[0_0_12px_var(--genre-glow)] sm:text-xs sm:tracking-[0.2em]">
                   {t("music.nowPlaying")}
                 </p>
-                <p className="mt-2 text-sm font-bold uppercase tracking-[0.15em] text-brand-text drop-shadow-lg sm:text-base">
+                <p className="mt-2 max-w-[16rem] text-sm font-bold uppercase leading-snug tracking-[0.1em] text-brand-text drop-shadow-lg sm:max-w-none sm:text-base sm:tracking-[0.15em]">
                   {genreTitle(selectedGenre, locale)} — {activeTrack.title}
                 </p>
               </div>
@@ -174,7 +174,7 @@ const MusicSection = () => {
   return (
     <section id="music" className={`${sectionY} bg-brand-surface`}>
       <div className={`${pageContainer} max-w-5xl`}>
-        <Reveal className="mb-12 text-center sm:mb-16">
+        <Reveal className="mb-10 text-center sm:mb-16">
           <h2 className={sectionTitle}>{t("music.title")}</h2>
           <p className={`${sectionSubheading} mt-4`}>
             {t("music.streamingTitle")}

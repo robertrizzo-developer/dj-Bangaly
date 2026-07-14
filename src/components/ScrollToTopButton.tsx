@@ -22,7 +22,7 @@ const ScrollToTopButton = () => {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top"
-      className={`fixed bottom-5 right-4 z-[60] transition-opacity duration-300 md:bottom-8 md:right-6 ${
+      className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-[calc(1rem+env(safe-area-inset-right,0px))] z-[60] transition-opacity duration-300 md:bottom-8 md:right-6 ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >

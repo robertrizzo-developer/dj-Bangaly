@@ -11,13 +11,13 @@ const EventsSection = () => {
   return (
     <section id="events" className={`${sectionY} bg-brand-bg`}>
       <div className={`${pageContainer} max-w-6xl`}>
-        <Reveal className="mb-12 text-center sm:mb-16">
+        <Reveal className="mb-10 text-center sm:mb-16">
           <h2 className={sectionTitle}>{t("events.title")}</h2>
         </Reveal>
 
         <Reveal>
           {UPCOMING_EVENTS.length === 0 ? (
-            <p className="text-center text-sm leading-relaxed text-brand-muted sm:text-base">
+            <p className="text-center text-sm leading-relaxed text-brand-muted sm:text-base md:max-w-xl md:mx-auto">
               {t("events.emptyState")}
             </p>
           ) : (
@@ -25,7 +25,7 @@ const EventsSection = () => {
               {UPCOMING_EVENTS.map((event) => (
                 <li
                   key={event.id}
-                  className="flex flex-col gap-2 border border-brand-border bg-brand-surface p-5 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-4 border border-brand-border bg-brand-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-2"
                 >
                   <div>
                     <p className="text-sm font-semibold uppercase tracking-[0.1em] text-brand-text">
@@ -40,7 +40,7 @@ const EventsSection = () => {
                       href={event.ticketUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-bold uppercase tracking-[0.15em] text-brand-accent hover:text-brand-accent-hover"
+                      className="inline-flex min-h-11 items-center justify-center self-start border border-brand-accent px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg sm:self-auto"
                     >
                       Tickets
                     </a>
