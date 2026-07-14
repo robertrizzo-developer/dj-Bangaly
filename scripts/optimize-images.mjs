@@ -1,17 +1,17 @@
 /**
- * Wedding portfolio image optimizer (sharp-cli)
+ * DJ portfolio image optimizer (sharp-cli)
  *
  * WHEN TO RUN
  * -----------
- * - After adding, removing, or replacing images under `src/brollop_portfolio`.
+ * - After adding, removing, or replacing images under `src/media`.
  * - Before shipping / CI if sources changed and you commit `src/assets/optimized`.
  *
  * The script WIPES and rebuilds `src/assets/optimized` each run. You must run it
- * whenever new originals appear, or the app will miss WebP files (globs in images.ts).
+ * whenever new originals appear, or the app will miss WebP files.
  *
  * OUTPUT
  * ------
- * - Reads:  `src/brollop_portfolio` (recursive .jpg / .jpeg / .png)
+ * - Reads:  `src/media` (recursive .jpg / .jpeg / .png)
  * - Writes: `src/assets/optimized` (mirrored paths, `.webp`)
  * - Max width 1600px, aspect preserved, no upscaling (`--withoutEnlargement`)
  * - WebP quality ~70 (`-mq70`)
@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, "..")
-const INPUT_ROOT = path.join(ROOT, "src", "brollop_portfolio")
+const INPUT_ROOT = path.join(ROOT, "src", "media")
 const OUTPUT_ROOT = path.join(ROOT, "src", "assets", "optimized")
 const SHARP_CLI = path.join(ROOT, "node_modules", "sharp-cli", "bin", "cli.js")
 

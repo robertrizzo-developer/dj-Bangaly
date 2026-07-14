@@ -8,7 +8,7 @@ import {
 import { LanguageContext } from "./languageContext"
 import { type Locale, translate } from "./translations"
 
-const STORAGE_KEY = "kp-locale"
+const STORAGE_KEY = "bangaly-locale"
 
 function readStoredLocale(): Locale {
   try {

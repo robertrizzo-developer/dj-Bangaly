@@ -1,37 +1,54 @@
 export type Locale = "sv" | "en"
 
+export type SectionId =
+  | "home"
+  | "events"
+  | "music"
+  | "gallery"
+  | "socials"
+  | "contact"
+
 export type TranslationTree = {
-  nav: {
-    home: string
-    portfolio: string
-    pricing: string
-    contact: string
+  nav: Record<SectionId, string>
+  hero: { tagline: string; scrollHint: string }
+  events: {
+    title: string
+    emptyState: string
+    bookingTitle: string
+    bookPackage: string
+    requestCustom: string
   }
-  hero: { tagline: string; }
-  editorial: {
-    headline: string
-    body: string
+  music: {
+    title: string
+    streamingTitle: string
+    genresTitle: string
+    openPlaylist: string
+    comingSoon: string
+    nowPlaying: string
+    tracklist: string
   }
-  storyCard: { viewStory: string }
-  story: { back: string }
-  stories: {
-    kevinEmilia: { title: string; couple: string; intro: string }
-    lovaMarkus: { title: string; couple: string; intro: string }
+  gallery: {
+    title: string
+    subtitle: string
+    emptyState: string
   }
-  storyNotFound: string
-  cta: { title: string; button: string }
-  portfolio: { title: string; subtitle: string }
-  gallery: { title: string }
+  socials: {
+    title: string
+    handle: string
+    follow: string
+  }
   contact: {
     title: string
     intro: string
+    bookingTitle: string
+    managementTitle: string
     namePh: string
     emailPh: string
     packageLabel: string
     packagePlaceholder: string
     customHelper: string
     interestPrefix: string
-    weddingDateLabel: string
+    eventDateLabel: string
     datePh: string
     messagePh: string
     submit: string
@@ -47,22 +64,11 @@ export type TranslationTree = {
       message: string
     }
   }
-  footer: { rights: string; instagram: string }
-  priser: {
-    title: string
-    subtitle: string
-    bookPackage: string
-    requestCustom: string
-    steps: {
-      s1t: string
-      s1d: string
-      s2t: string
-      s2d: string
-      s3t: string
-      s3d: string
-      s4t: string
-      s4d: string
-    }
+  footer: {
+    rights: string
+    privacy: string
+    terms: string
+    cookies: string
   }
 }
 
@@ -70,61 +76,64 @@ export const translations: Record<Locale, TranslationTree> = {
   sv: {
     nav: {
       home: "Hem",
-      portfolio: "Portfolio",
-      pricing: "Priser",
+      events: "Event",
+      music: "Musik",
+      gallery: "Galleri",
+      socials: "Socialt",
       contact: "Kontakt",
     },
     hero: {
-      tagline: "Bröllopsfotograf",
+      tagline: "DJ & Musikproducent",
+      scrollHint: "Scrolla",
     },
-    editorial: {
-      headline: "En dag ni minns. Precis som den var.",
-      body: "Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer. Bröllopsfotograf med fokus på det som faktiskt händer.",
+    events: {
+      title: "Event",
+      emptyState:
+        "Inga kommande event hittades just nu. Kom tillbaka senare!",
+      bookingTitle: "Bokning",
+      bookPackage: "Boka",
+      requestCustom: "Skicka förfrågan",
     },
-    storyCard: { viewStory: "Se berättelsen" },
-    story: { back: "Tillbaka" },
-    stories: {
-      kevinEmilia: {
-        title: "Bröllop i Nacka Kyrka", 
-        couple: "KEVIN + EMILIA",
-        intro:
-          "Ett bröllop fyllt av värme, detaljer och ögonblick som förtjänar att minnas.",
-      },
-      lovaMarkus: {
-        title: "Bohemiskt bröllop",
-        couple: "LOVA + MARKUS",
-        intro:
-          "En mjuk, bohemisk stämning och äkta känslor genom hela dagen.",
-      },
+    music: {
+      title: "Musik",
+      streamingTitle: "Lyssna",
+      genresTitle: "Genrer",
+      openPlaylist: "Öppna spellista",
+      comingSoon: "Kommer snart",
+      nowPlaying: "Spelas nu",
+      tracklist: "Spellista",
     },
-    storyNotFound: "Berättelsen hittades inte.",
-    cta: {
-      title: "Ska vi berätta er historia?",
-      button: "Kontakt",
+    gallery: {
+      title: "Galleri",
+      subtitle: "Ögonblick från klubbar, festivaler och privata event.",
+      emptyState: "Bilder kommer snart.",
     },
-    portfolio: {
-      title: "Portfolio",
-      subtitle: "Utvalda ögonblick från vigslar och firanden.",
+    socials: {
+      title: "Socialt",
+      handle: "@bangalydj",
+      follow: "Följ",
     },
-    gallery: { title: "Galleri" },
     contact: {
       title: "Kontakt",
       intro:
-        "Vad roligt att du hittade hit! Jag tar mer än gärna emot förfrågningar, frågor och tankar kring er dag. Skriv några rader så återkommer jag så snart jag kan.",
+        "Vill du boka mig för ditt event? Skriv några rader om typ av tillställning, plats och datum så återkommer jag så snart jag kan.",
+      bookingTitle: "Bokning",
+      managementTitle: "Management",
       namePh: "Namn",
       emailPh: "E-post",
       packageLabel: "Paket",
       packagePlaceholder: "Välj paket",
-      customHelper: "Beskriv vad ni söker",
+      customHelper: "Beskriv vad du söker",
       interestPrefix: "Jag är intresserad av:",
-      weddingDateLabel: "Bröllopsdatum",
+      eventDateLabel: "Eventdatum",
       datePh: "ÅÅÅÅ/MM/DD",
-      messagePh: "Berätta om er bröllopsdag",
+      messagePh: "Berätta om ditt event — typ, plats, antal gäster",
       submit: "Skicka",
       successTitle: "Tack!",
       successBody:
-        "Din förfrågan är redo att skickas. Öppna din e-postapp för att slutföra meddelandet till oss.",
-      openMailHint: "Om inget öppnas automatiskt, kontrollera att du har en e-postklient installerad.",
+        "Din förfrågan är redo att skickas. Öppna din e-postapp för att slutföra meddelandet.",
+      openMailHint:
+        "Om inget öppnas automatiskt, kontrollera att du har en e-postklient installerad.",
       errors: {
         name: "Namn är obligatoriskt",
         emailRequired: "E-post är obligatorisk",
@@ -135,84 +144,71 @@ export const translations: Record<Locale, TranslationTree> = {
       },
     },
     footer: {
-      rights: "Alla rättigheter förbehållna",
-      instagram: "Instagram",
-    },
-    priser: {
-      title: "Tjänster",
-      subtitle: "Paket anpassade efter er bröllopsdag.",
-      bookPackage: "Boka detta paket",
-      requestCustom: "Skicka förfrågan",
-      steps: {
-        s1t: "01 — Förfrågan",
-        s1d: "Hör av er och berätta om er dag.",
-        s2t: "02 — Samtal",
-        s2d: "Vi går igenom vision och detaljer tillsammans.",
-        s3t: "03 — Er dag",
-        s3d: "Jag finns där för att fånga varje ögonblick.",
-        s4t: "04 — Leverans",
-        s4d: "Ni får ert vackert redigerade galleri.",
-      },
+      rights: "Bangaly DJ",
+      privacy: "Integritetspolicy",
+      terms: "Villkor",
+      cookies: "Cookies",
     },
   },
   en: {
     nav: {
       home: "Home",
-      portfolio: "Portfolio",
-      pricing: "Pricing",
+      events: "Events",
+      music: "Music",
+      gallery: "Gallery",
+      socials: "Socials",
       contact: "Contact",
     },
     hero: {
-      tagline: "Wedding photographer",
+      tagline: "DJ & Music Producer",
+      scrollHint: "Scroll",
     },
-    editorial: {
-      headline:
-        "This is a beautiful sentiment—one that lingers long after the day is done.",
-      body: "Kolaco Rizzo captures love stories with a natural, romantic, and editorial approach. From intimate ceremonies to destination weddings, every story is told with intention and artistry.",
+    events: {
+      title: "Events",
+      emptyState:
+        "No upcoming events found at this time. Please check back later!",
+      bookingTitle: "Booking",
+      bookPackage: "Book",
+      requestCustom: "Request",
     },
-    storyCard: { viewStory: "View story" },
-    story: { back: "Back" },
-    stories: {
-      kevinEmilia: {
-        title: "Wedding at Nacka Church",
-        couple: "KEVIN + EMILIA",
-        intro:
-          "A wedding full of warmth, detail, and moments worth remembering.",
-      },
-      lovaMarkus: {
-        title: "Bohemian wedding",
-        couple: "LOVA + MARKUS",
-        intro:
-          "A soft, bohemian mood and genuine emotion from morning to night.",
-      },
+    music: {
+      title: "Music",
+      streamingTitle: "Listen",
+      genresTitle: "Genres",
+      openPlaylist: "Open playlist",
+      comingSoon: "Coming soon",
+      nowPlaying: "Now playing",
+      tracklist: "Tracklist",
     },
-    storyNotFound: "Story not found.",
-    cta: {
-      title: "Let’s tell your story",
-      button: "Contact",
+    gallery: {
+      title: "Gallery",
+      subtitle: "Moments from clubs, festivals, and private events.",
+      emptyState: "Photos coming soon.",
     },
-    portfolio: {
-      title: "Portfolio",
-      subtitle: "Selected moments from weddings and celebrations.",
+    socials: {
+      title: "Socials",
+      handle: "@bangalydj",
+      follow: "Follow",
     },
-    gallery: { title: "Gallery" },
     contact: {
       title: "Contact",
       intro:
-        "I’m so glad you’re here. I’d love to hear about your plans, questions, and hopes for your day. Send a message and I’ll get back to you as soon as I can.",
+        "Want to book me for your event? Send a few lines about the type of occasion, venue, and date — I'll get back to you as soon as I can.",
+      bookingTitle: "Booking",
+      managementTitle: "Management",
       namePh: "Name",
       emailPh: "Email",
       packageLabel: "Package",
       packagePlaceholder: "Select a package",
       customHelper: "Describe what you are looking for",
       interestPrefix: "I am interested in:",
-      weddingDateLabel: "Wedding date",
+      eventDateLabel: "Event date",
       datePh: "YYYY/MM/DD",
-      messagePh: "Tell me about your wedding day",
+      messagePh: "Tell me about your event — type, venue, guest count",
       submit: "Send",
       successTitle: "Thank you!",
       successBody:
-        "Your message is ready to send. Open your email app to complete it to us.",
+        "Your message is ready to send. Open your email app to complete it.",
       openMailHint:
         "If nothing opens, make sure you have a default email client set up.",
       errors: {
@@ -225,24 +221,10 @@ export const translations: Record<Locale, TranslationTree> = {
       },
     },
     footer: {
-      rights: "All rights reserved",
-      instagram: "Instagram",
-    },
-    priser: {
-      title: "Services",
-      subtitle: "Tailored packages for your wedding day.",
-      bookPackage: "Book this package",
-      requestCustom: "Request custom package",
-      steps: {
-        s1t: "01 — Inquiry",
-        s1d: "Reach out and tell me about your day.",
-        s2t: "02 — Consultation",
-        s2d: "We’ll talk through your vision and details.",
-        s3t: "03 — Your day",
-        s3d: "I’ll be there to capture every moment.",
-        s4t: "04 — Delivery",
-        s4d: "Receive your beautifully edited gallery.",
-      },
+      rights: "Bangaly DJ",
+      privacy: "Privacy policy",
+      terms: "Terms & conditions",
+      cookies: "Cookie settings",
     },
   },
 }

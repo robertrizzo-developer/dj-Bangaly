@@ -1,0 +1,76 @@
+import { UPCOMING_EVENTS } from "../../data/events"
+import { PRICING_PACKAGES } from "../../data/pricing"
+import { pageContainer, sectionY, sectionTitle } from "../../layout/patterns"
+import { useLanguage } from "../../i18n/useLanguage"
+import { Reveal } from "../Reveal"
+import { BookingPackageCard } from "../pricing/BookingPackageCard"
+
+const EventsSection = () => {
+  const { locale, t } = useLanguage()
+
+  return (
+    <section id="events" className={`${sectionY} bg-brand-bg`}>
+      <div className={`${pageContainer} max-w-6xl`}>
+        <Reveal className="mb-12 text-center sm:mb-16">
+          <h2 className={sectionTitle}>{t("events.title")}</h2>
+        </Reveal>
+
+        <Reveal>
+          {UPCOMING_EVENTS.length === 0 ? (
+            <p className="text-center text-sm leading-relaxed text-brand-muted sm:text-base">
+              {t("events.emptyState")}
+            </p>
+          ) : (
+            <ul className="space-y-4">
+              {UPCOMING_EVENTS.map((event) => (
+                <li
+                  key={event.id}
+                  className="flex flex-col gap-2 border border-brand-border bg-brand-surface p-5 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.1em] text-brand-text">
+                      {event.date}
+                    </p>
+                    <p className="mt-1 text-sm text-brand-muted">
+                      {event.venue} — {event.city}
+                    </p>
+                  </div>
+                  {event.ticketUrl ? (
+                    <a
+                      href={event.ticketUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-bold uppercase tracking-[0.15em] text-brand-accent hover:text-brand-accent-hover"
+                    >
+                      Tickets
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Reveal>
+
+        <Reveal className="mt-16 text-center sm:mt-20">
+          <h3 className="text-xl font-bold uppercase tracking-[0.2em] text-brand-text sm:text-2xl">
+            {t("events.bookingTitle")}
+          </h3>
+        </Reveal>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {PRICING_PACKAGES.map((pkg) => (
+            <BookingPackageCard
+              key={pkg.id}
+              pkg={pkg}
+              locale={locale}
+              bookLabel={t("events.bookPackage")}
+              requestCustomLabel={t("events.requestCustom")}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default EventsSection

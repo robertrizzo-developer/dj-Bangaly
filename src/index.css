@@ -1,113 +1,52 @@
 @import "tailwindcss";
 
-/* Modern Symphony Serif (optional) */
-@font-face {
-  font-family: "Modern Symphony Serif";
-  src: url("/fonts/Modern-Symphony-Serif.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* The Secret — refined signature quote font */
-@font-face {
-  font-family: "The Secret";
-  src: url("/fonts/TheSecret-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 @theme {
-  --font-serif: "Modern Symphony Serif",
-    "Cormorant Garamond Variable",
-    "Cormorant Garamond",
-    Georgia,
-    ui-serif,
-    serif;
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
 
-  /* Signature font (The Secret) — use only for quotes */
-  --font-quote: "The Secret", Georgia, serif;
-
-  /* Warm editorial palette (Mallory-style: ivory page, brown ink) */
-  --color-kp-page: #faf7f2;
-  --color-kp-wash: #f2ebe3;
-  --color-kp-heading: #9e8e7e;
-  --color-kp-body: #9e8e7e;
-  --color-kp-muted: #6e6358;
-  --color-kp-subtle: #958a7e;
-  --color-kp-border: #d8cfc3;
-  --color-kp-cta: #9e8e7e;
-  --color-kp-btn: #9e8e7e;
-  --color-kp-btn-hover: #867566;
+  --color-brand-bg: #0a0a0a;
+  --color-brand-surface: #141414;
+  --color-brand-surface-2: #1e1e1e;
+  --color-brand-text: #f5f5f5;
+  --color-brand-muted: #a3a3a3;
+  --color-brand-border: #2a2a2a;
+  --color-brand-accent: #d4ff00;
+  --color-brand-accent-hover: #b8e600;
 }
 
 @layer components {
-  /**
-   * Shared signature-quote base — "The Secret" (refined pen-like signature).
-   * Body copy stays serif. Do not apply to non-quote elements.
-   * No skew, no distortion, no ultra-thin weights.
-   */
-  blockquote.editorial-signature-quote,
-  .editorial-quote {
-    font-family: var(--font-quote);
-    font-weight: 400;
-    font-style: normal;
-    letter-spacing: 0.02em;
-    line-height: 2;
-    color: var(--color-kp-btn);
-    text-wrap: balance;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: "liga" 1;
+  .section-heading {
+    @apply text-center text-3xl font-bold uppercase tracking-[0.25em] text-brand-text sm:text-4xl md:text-5xl;
   }
 
-  /** Hero / editorial signature quote — expressive, centered. */
-  blockquote.editorial-signature-quote {
-    font-size: clamp(3.6rem, 9vw, 5.6rem);
-    line-height: 1.4;
-    text-align: center;
-    margin: 0 auto;
-    max-width: min(48rem, 100%);
-    padding-inline: 0.5rem;
-  }
-
-  /** Editorial pull quote (mid-page). */
-  .editorial-quote {
-    font-size: clamp(2rem, 4.2vw, 2.9rem);
-    line-height: 2.1;
-    text-align: center;
-    margin: 0 auto;
-    max-width: min(42rem, 100%);
-    padding-inline: 0.5rem;
+  .section-subheading {
+    @apply text-center text-xs font-semibold uppercase tracking-[0.3em] text-brand-muted sm:text-sm;
   }
 }
 
 @layer base {
-
   html {
-    @apply scroll-smooth bg-kp-page;
+    @apply scroll-smooth bg-brand-bg;
   }
 
   body {
-    @apply m-0 min-h-dvh bg-kp-page text-[1.05rem] leading-relaxed antialiased text-kp-body;
-    font-family: var(--font-serif);
+    @apply m-0 min-h-dvh bg-brand-bg text-base leading-relaxed antialiased text-brand-text;
+    font-family: var(--font-sans);
   }
 
   h1 {
-    @apply font-serif text-4xl font-light tracking-wide text-kp-heading md:text-5xl lg:text-6xl;
+    @apply font-sans text-4xl font-bold uppercase tracking-[0.15em] text-brand-text md:text-5xl lg:text-6xl;
   }
 
   h2 {
-    @apply font-serif text-3xl font-light tracking-wide text-kp-heading md:text-4xl lg:text-5xl;
+    @apply font-sans text-3xl font-bold uppercase tracking-[0.2em] text-brand-text md:text-4xl;
   }
 
   h3 {
-    @apply font-serif text-xl font-light tracking-wide text-kp-heading md:text-2xl;
+    @apply font-sans text-xl font-semibold uppercase tracking-[0.15em] text-brand-text md:text-2xl;
   }
 
   .text-caption,
   caption {
-    @apply text-xs font-normal tracking-wide text-kp-subtle sm:text-sm;
+    @apply text-xs font-normal uppercase tracking-[0.12em] text-brand-muted sm:text-sm;
   }
 }
