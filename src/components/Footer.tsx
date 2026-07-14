@@ -6,7 +6,7 @@ const Footer = () => {
   const { t } = useLanguage()
 
   return (
-    <footer className={`border-t border-brand-border bg-brand-bg ${sectionYCompact}`}>
+    <footer className={`border-t border-brand-border bg-brand-bg pb-[env(safe-area-inset-bottom,0px)] ${sectionYCompact}`}>
       <div className={pageContainer}>
         <Reveal>
           <div className="flex flex-col items-center gap-6 text-center">

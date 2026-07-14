@@ -11,28 +11,28 @@ const SocialsSection = () => {
   return (
     <section id="socials" className={`${sectionY} bg-brand-surface`}>
       <div className={`${pageContainer} max-w-5xl`}>
-        <Reveal className="mb-12 text-center sm:mb-16">
+        <Reveal className="mb-10 text-center sm:mb-16">
           <h2 className={sectionTitle}>{t("socials.title")}</h2>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand-accent">
+          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent sm:text-base sm:tracking-[0.2em]">
             {t("socials.handle")}
           </p>
         </Reveal>
 
-        <Reveal className="mb-12 flex flex-wrap items-center justify-center gap-4">
+        <Reveal className="mb-10 grid grid-cols-2 gap-3 sm:mb-12 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
           {SOCIAL_LINKS.map((link) => (
             <a
               key={link.id}
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-bold uppercase tracking-[0.2em] text-brand-text transition-colors hover:text-brand-accent sm:text-sm"
+              className="section-link"
             >
               {link.label}
             </a>
           ))}
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-3">
           {PLACEHOLDER_TILES.map((tile) => (
             <Reveal key={tile}>
               <div

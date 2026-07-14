@@ -14,7 +14,7 @@ const MixcloudPlayer = ({ feedPath, title }: MixcloudPlayerProps) => {
       height="80"
       src={src}
       title={title}
-      className="border-0"
+      className="h-20 w-full border-0 sm:h-20"
       loading="lazy"
       allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share;"
     />

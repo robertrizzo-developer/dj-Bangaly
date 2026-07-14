@@ -177,7 +177,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className={`${sectionY} bg-brand-bg`}>
       <div className={`${pageContainer} max-w-4xl`}>
-        <Reveal className="mb-12 text-center sm:mb-16">
+        <Reveal className="mb-10 text-center sm:mb-16">
           <h2 className={sectionTitle}>{t("contact.title")}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-brand-muted sm:text-base">
             {t("contact.intro")}
