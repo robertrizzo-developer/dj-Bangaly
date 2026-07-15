@@ -3,6 +3,7 @@ import { PRICING_PACKAGES } from "../../data/pricing"
 import { pageContainer, sectionY, sectionTitle } from "../../layout/patterns"
 import { useLanguage } from "../../i18n/useLanguage"
 import { Reveal } from "../Reveal"
+import { GlowBox } from "../GlowBox"
 import { BookingPackageCard } from "../pricing/BookingPackageCard"
 
 const EventsSection = () => {
@@ -23,8 +24,10 @@ const EventsSection = () => {
           ) : (
             <ul className="space-y-4">
               {UPCOMING_EVENTS.map((event) => (
-                <li
+                <GlowBox
                   key={event.id}
+                  as="li"
+                  sectionId="events"
                   className="flex flex-col gap-4 border border-brand-border bg-brand-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-2"
                 >
                   <div>
@@ -36,16 +39,18 @@ const EventsSection = () => {
                     </p>
                   </div>
                   {event.ticketUrl ? (
-                    <a
+                    <GlowBox
+                      as="a"
+                      sectionId="events"
                       href={event.ticketUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center justify-center self-start border border-brand-accent px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-accent transition-colors hover:bg-brand-accent hover:text-brand-bg sm:self-auto"
                     >
                       Tickets
-                    </a>
+                    </GlowBox>
                   ) : null}
-                </li>
+                </GlowBox>
               ))}
             </ul>
           )}

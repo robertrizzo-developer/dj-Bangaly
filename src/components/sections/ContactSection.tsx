@@ -4,6 +4,9 @@ import { pageContainer, sectionY, sectionTitle } from "../../layout/patterns"
 import { useLanguage } from "../../i18n/useLanguage"
 import { translate, type Locale } from "../../i18n/translations"
 import { Reveal } from "../Reveal"
+import { GlowBox, glowBoxClass, glowBoxStyle } from "../GlowBox"
+import { DatePickerField } from "../DatePickerField"
+import { useSectionLit } from "../../hooks/useActiveSection"
 import {
   PRICING_PACKAGES,
   getPackageById,
@@ -30,8 +33,6 @@ const initialForm: FormFields = {
 const inputClassName =
   "min-h-12 w-full rounded-none border border-brand-border bg-brand-surface px-3 py-3 text-base text-brand-text placeholder:text-brand-muted transition-colors focus:border-brand-accent focus:outline-none focus:ring-0 md:min-h-11 md:text-sm"
 
-const selectClassName = `${inputClassName} cursor-pointer appearance-none`
-
 function interestMessage(packageId: string, loc: Locale): string {
   if (!isPackageId(packageId)) return ""
   const pkg = getPackageById(packageId)
@@ -42,6 +43,11 @@ function interestMessage(packageId: string, loc: Locale): string {
 
 const ContactSection = () => {
   const { locale, t } = useLanguage()
+  const contactLit = useSectionLit("contact")
+  const fieldClass = (extra = "") =>
+    glowBoxClass(contactLit, `${inputClassName} ${extra}`.trim())
+  const fieldStyle = glowBoxStyle()
+  const minEventDate = new Date().toISOString().slice(0, 10)
   const [searchParams] = useSearchParams()
   const [form, setForm] = useState<FormFields>(initialForm)
   const [errors, setErrors] = useState<Partial<Record<keyof FormFields, string>>>(
@@ -185,7 +191,11 @@ const ContactSection = () => {
         </Reveal>
 
         <Reveal className="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="border border-brand-border bg-brand-surface p-6">
+          <GlowBox
+            as="div"
+            sectionId="contact"
+            className="border border-brand-border bg-brand-surface p-6"
+          >
             <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">
               {t("contact.bookingTitle")}
             </h3>
@@ -195,13 +205,17 @@ const ContactSection = () => {
             >
               {CONTACT_EMAIL}
             </a>
-          </div>
-          <div className="border border-brand-border bg-brand-surface p-6">
+          </GlowBox>
+          <GlowBox
+            as="div"
+            sectionId="contact"
+            className="border border-brand-border bg-brand-surface p-6"
+          >
             <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">
               {t("contact.managementTitle")}
             </h3>
             <p className="mt-3 text-sm text-brand-muted">—</p>
-          </div>
+          </GlowBox>
         </Reveal>
 
         <Reveal>
@@ -211,7 +225,9 @@ const ContactSection = () => {
             noValidate
           >
             {submitted ? (
-              <div
+              <GlowBox
+                as="div"
+                sectionId="contact"
                 className="space-y-2 border border-brand-border bg-brand-surface px-4 py-4 text-sm text-brand-text"
                 role="status"
               >
@@ -222,7 +238,7 @@ const ContactSection = () => {
                   {t("contact.successBody")}
                 </p>
                 <p className="text-caption">{t("contact.openMailHint")}</p>
-              </div>
+              </GlowBox>
             ) : null}
 
             <div className="flex flex-col gap-1.5">
@@ -237,7 +253,8 @@ const ContactSection = () => {
                 placeholder={t("contact.namePh")}
                 value={form.name}
                 onChange={(e) => handleChange("name", e.target.value)}
-                className={inputClassName}
+                className={fieldClass()}
+                style={fieldStyle}
                 aria-invalid={errors.name ? "true" : "false"}
               />
               {errors.name ? (
@@ -259,7 +276,8 @@ const ContactSection = () => {
                 placeholder={t("contact.emailPh")}
                 value={form.email}
                 onChange={(e) => handleChange("email", e.target.value)}
-                className={inputClassName}
+                className={fieldClass()}
+                style={fieldStyle}
                 aria-invalid={errors.email ? "true" : "false"}
               />
               {errors.email ? (
@@ -278,7 +296,8 @@ const ContactSection = () => {
                 name="package"
                 value={form.package}
                 onChange={(e) => handlePackageChange(e.target.value)}
-                className={selectClassName}
+                className={fieldClass("cursor-pointer appearance-none")}
+                style={fieldStyle}
               >
                 <option value="">{t("contact.packagePlaceholder")}</option>
                 {PRICING_PACKAGES.map((pkg) => (
@@ -298,15 +317,15 @@ const ContactSection = () => {
               <label htmlFor="contact-date" className="text-caption">
                 {t("contact.eventDateLabel")}
               </label>
-              <input
+              <DatePickerField
                 id="contact-date"
                 name="date"
-                type="text"
-                inputMode="numeric"
-                placeholder={t("contact.datePh")}
                 value={form.date}
-                onChange={(e) => handleChange("date", e.target.value)}
-                className={inputClassName}
+                min={minEventDate}
+                onChange={(value) => handleChange("date", value)}
+                className={fieldClass()}
+                style={fieldStyle}
+                openCalendarLabel={t("contact.openCalendarLabel")}
                 aria-invalid={errors.date ? "true" : "false"}
               />
               {errors.date ? (
@@ -327,7 +346,8 @@ const ContactSection = () => {
                 placeholder={t("contact.messagePh")}
                 value={form.message}
                 onChange={(e) => handleChange("message", e.target.value)}
-                className={`${inputClassName} resize-none`}
+                className={fieldClass("resize-none")}
+                style={fieldStyle}
                 aria-invalid={errors.message ? "true" : "false"}
               />
               {errors.message ? (
@@ -337,12 +357,14 @@ const ContactSection = () => {
               ) : null}
             </div>
 
-            <button
+            <GlowBox
+              as="button"
               type="submit"
-              className="min-h-12 w-full bg-brand-accent px-6 py-3 text-sm font-bold uppercase tracking-[0.15em] text-brand-bg transition-colors hover:bg-brand-accent-hover md:w-auto md:self-start"
+              sectionId="contact"
+              className="min-h-12 w-full border border-brand-accent bg-brand-accent px-6 py-3 text-sm font-bold uppercase tracking-[0.15em] text-brand-bg transition-colors hover:bg-brand-accent-hover md:w-auto md:self-start"
             >
               {t("contact.submit")}
-            </button>
+            </GlowBox>
           </form>
         </Reveal>
       </div>

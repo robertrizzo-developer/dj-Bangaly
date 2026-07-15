@@ -7,8 +7,9 @@ import { scrollToSection } from "../utils/scrollToSection"
 
 const SECTION_IDS: SectionId[] = [
   "home",
-  "events",
+  "about",
   "music",
+  "events",
   "gallery",
   "socials",
   "contact",
@@ -16,13 +17,25 @@ const SECTION_IDS: SectionId[] = [
 
 const Navbar = () => {
   const { locale, setLocale, t } = useLanguage()
-  const activeId = useActiveSection(SECTION_IDS)
+  const activeId = useActiveSection()
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : ""
+    const { style } = document.body
+    style.position = ""
+    style.top = ""
+    style.left = ""
+    style.right = ""
+    style.width = ""
+    style.overflow = ""
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const previous = document.documentElement.style.overflow
+    document.documentElement.style.overflow = "hidden"
     return () => {
-      document.body.style.overflow = ""
+      document.documentElement.style.overflow = previous
     }
   }, [menuOpen])
 
@@ -68,16 +81,12 @@ const Navbar = () => {
         </div>
       </header>
 
-      <nav
-        id="site-nav-menu"
-        className={`fixed inset-0 z-40 flex flex-col bg-brand-bg transition-[visibility,opacity] duration-300 ${
-          menuOpen
-            ? "visible opacity-100"
-            : "invisible pointer-events-none opacity-0"
-        }`}
-        aria-hidden={!menuOpen}
-        aria-label="Main"
-      >
+      {menuOpen ? (
+        <nav
+          id="site-nav-menu"
+          className="fixed inset-0 z-40 flex flex-col bg-brand-bg"
+          aria-label="Main"
+        >
         <div className="flex flex-1 flex-col items-center justify-center gap-1 px-6 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] pt-[calc(4.5rem+env(safe-area-inset-top,0px))]">
           {SECTION_IDS.map((id) => (
             <a
@@ -131,7 +140,8 @@ const Navbar = () => {
             EN
           </button>
         </div>
-      </nav>
+        </nav>
+      ) : null}
     </>
   )
 }

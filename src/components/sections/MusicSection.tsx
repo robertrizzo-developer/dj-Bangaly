@@ -15,6 +15,7 @@ import {
 } from "../../layout/patterns"
 import { useLanguage } from "../../i18n/useLanguage"
 import { Reveal } from "../Reveal"
+import { GlowBox } from "../GlowBox"
 import MixcloudPlayer from "../genres/MixcloudPlayer"
 import TrackList from "../genres/TrackList"
 import SpaceCanvas from "../space/SpaceCanvas"
@@ -62,15 +63,17 @@ const GenreModules = () => {
     <>
       <Reveal className="mb-10 grid grid-cols-2 gap-3 sm:mb-12 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
         {STREAMING_LINKS.map((link) => (
-          <a
+          <GlowBox
             key={link.id}
+            as="a"
+            sectionId="music"
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
             className="section-link"
           >
             {link.label}
-          </a>
+          </GlowBox>
         ))}
       </Reveal>
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { scrollToTop } from "../utils/scrollToSection"
 
 const ScrollToTopButton = () => {
   const [visible, setVisible] = useState(false)
@@ -12,15 +13,15 @@ const ScrollToTopButton = () => {
     return () => window.removeEventListener("scroll", toggleVisibility)
   }, [])
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" })
+  const handleScrollToTop = () => {
+    scrollToTop()
     window.history.replaceState(null, "", "#home")
   }
 
   return (
     <button
       type="button"
-      onClick={scrollToTop}
+      onClick={handleScrollToTop}
       aria-label="Scroll to top"
       className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-[calc(1rem+env(safe-area-inset-right,0px))] z-[60] transition-opacity duration-300 md:bottom-8 md:right-6 ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
