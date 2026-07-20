@@ -2,15 +2,26 @@ export type Locale = "sv" | "en"
 
 export type SectionId =
   | "home"
+  | "about"
   | "events"
   | "music"
   | "gallery"
   | "socials"
   | "contact"
 
+export type AboutFact = {
+  label: string
+  value: string
+}
+
 export type TranslationTree = {
   nav: Record<SectionId, string>
   hero: { tagline: string; scrollHint: string }
+  about: {
+    title: string
+    intro: string
+    facts: readonly AboutFact[]
+  }
   events: {
     title: string
     emptyState: string
@@ -31,6 +42,16 @@ export type TranslationTree = {
     title: string
     subtitle: string
     emptyState: string
+    openFolder: string
+    closeModal: string
+    photoCount: string
+    folders: Record<
+      "event1",
+      {
+        title: string
+        description: string
+      }
+    >
   }
   socials: {
     title: string
@@ -49,6 +70,7 @@ export type TranslationTree = {
     customHelper: string
     interestPrefix: string
     eventDateLabel: string
+    openCalendarLabel: string
     datePh: string
     messagePh: string
     submit: string
@@ -76,6 +98,7 @@ export const translations: Record<Locale, TranslationTree> = {
   sv: {
     nav: {
       home: "Hem",
+      about: "Om",
       events: "Event",
       music: "Musik",
       gallery: "Galleri",
@@ -85,6 +108,19 @@ export const translations: Record<Locale, TranslationTree> = {
     hero: {
       tagline: "DJ & Musikproducent",
       scrollHint: "Scrolla",
+    },
+    about: {
+      title: "Om Bangaly",
+      intro:
+        "Bangaly är DJ och musikproducent med fokus på energi, känsla och dansgolv som håller hela natten. Här är några snabba fakta om honom.",
+      facts: [
+        { label: "Baserad i", value: "Stockholm, Sverige" },
+        { label: "Sound", value: "House, Techno, Drum & Bass & mer" },
+        { label: "Erfarenhet", value: "10+ år bakom decks" },
+        { label: "Spelar på", value: "Klubbar, festivaler & privata event" },
+        { label: "Också", value: "Musikproducent & livesets" },
+        { label: "Bokning", value: "Öppen för klubb, fest & företag" },
+      ],
     },
     events: {
       title: "Event",
@@ -107,6 +143,15 @@ export const translations: Record<Locale, TranslationTree> = {
       title: "Galleri",
       subtitle: "Ögonblick från klubbar, festivaler och privata event.",
       emptyState: "Bilder kommer snart.",
+      openFolder: "Visa bilder",
+      closeModal: "Stäng",
+      photoCount: "bilder",
+      folders: {
+        event1: {
+          title: "Event 1",
+          description: "Foton från ett live-set — klubb, dansgolv och stämning.",
+        },
+      },
     },
     socials: {
       title: "Socialt",
@@ -126,6 +171,7 @@ export const translations: Record<Locale, TranslationTree> = {
       customHelper: "Beskriv vad du söker",
       interestPrefix: "Jag är intresserad av:",
       eventDateLabel: "Eventdatum",
+      openCalendarLabel: "Öppna kalender",
       datePh: "ÅÅÅÅ/MM/DD",
       messagePh: "Berätta om ditt event — typ, plats, antal gäster",
       submit: "Skicka",
@@ -153,6 +199,7 @@ export const translations: Record<Locale, TranslationTree> = {
   en: {
     nav: {
       home: "Home",
+      about: "About",
       events: "Events",
       music: "Music",
       gallery: "Gallery",
@@ -162,6 +209,19 @@ export const translations: Record<Locale, TranslationTree> = {
     hero: {
       tagline: "DJ & Music Producer",
       scrollHint: "Scroll",
+    },
+    about: {
+      title: "About Bangaly",
+      intro:
+        "Bangaly is a DJ and music producer focused on energy, emotion, and dance floors that stay alive all night. Here are a few quick facts to get to know him.",
+      facts: [
+        { label: "Based in", value: "Stockholm, Sweden" },
+        { label: "Sound", value: "House, Techno, Drum & Bass & more" },
+        { label: "Experience", value: "10+ years behind the decks" },
+        { label: "Plays", value: "Clubs, festivals & private events" },
+        { label: "Also", value: "Music producer & live sets" },
+        { label: "Booking", value: "Open for club, party & corporate gigs" },
+      ],
     },
     events: {
       title: "Events",
@@ -184,6 +244,15 @@ export const translations: Record<Locale, TranslationTree> = {
       title: "Gallery",
       subtitle: "Moments from clubs, festivals, and private events.",
       emptyState: "Photos coming soon.",
+      openFolder: "View photos",
+      closeModal: "Close",
+      photoCount: "photos",
+      folders: {
+        event1: {
+          title: "Event 1",
+          description: "Photos from a live set — club energy, dance floor, and vibe.",
+        },
+      },
     },
     socials: {
       title: "Socials",
@@ -203,6 +272,7 @@ export const translations: Record<Locale, TranslationTree> = {
       customHelper: "Describe what you are looking for",
       interestPrefix: "I am interested in:",
       eventDateLabel: "Event date",
+      openCalendarLabel: "Open calendar",
       datePh: "YYYY/MM/DD",
       messagePh: "Tell me about your event — type, venue, guest count",
       submit: "Send",

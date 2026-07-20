@@ -176,7 +176,7 @@ const SpaceCanvas = ({ theme, className = "" }: SpaceCanvasProps) => {
   return (
     <div
       ref={containerRef}
-      className={`absolute inset-0 h-full w-full ${className}`}
+      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
       aria-hidden
     >
       <canvas ref={canvasRef} className="block h-full w-full" />

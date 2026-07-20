@@ -1,16 +1,17 @@
-import { useMemo } from "react"
-import { getImagesByFolder } from "../../assets/optimized/imageSources"
+import { useState } from "react"
+import { galleryFolders, type GalleryFolderId } from "../../data/galleryFolders"
 import { pageContainer, sectionY, sectionTitle } from "../../layout/patterns"
 import { useLanguage } from "../../i18n/useLanguage"
+import { GalleryFolderCard } from "../gallery/GalleryFolderCard"
+import { GalleryModal } from "../gallery/GalleryModal"
 import { Reveal } from "../Reveal"
-import { shuffleImages } from "../../utils/shuffleImages"
 
 const GallerySection = () => {
   const { t } = useLanguage()
-  const images = useMemo(
-    () => shuffleImages(getImagesByFolder("portfolio")),
-    [],
-  )
+  const [openFolderId, setOpenFolderId] = useState<GalleryFolderId | null>(null)
+  const openFolder = openFolderId
+    ? galleryFolders.find((folder) => folder.id === openFolderId)
+    : undefined
 
   return (
     <section id="gallery" className={`${sectionY} bg-brand-bg`}>
@@ -22,30 +23,32 @@ const GallerySection = () => {
           </p>
         </Reveal>
 
-        {images.length === 0 ? (
+        {galleryFolders.length === 0 ? (
           <Reveal>
             <p className="text-center text-sm text-brand-muted">
               {t("gallery.emptyState")}
             </p>
           </Reveal>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3 md:gap-4 lg:grid-cols-4">
-            {images.map((src, i) => (
-                <Reveal key={src}>
-                  <div className="aspect-square overflow-hidden bg-brand-surface">
-                    <img
-                      src={src}
-                      alt=""
-                      loading={i < 4 ? "eager" : "lazy"}
-                      decoding="async"
-                      className="h-full w-full object-cover transition-opacity duration-300 hover:opacity-80"
-                    />
-                  </div>
-                </Reveal>
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6">
+            {galleryFolders.map((folder) => (
+              <Reveal key={folder.id}>
+                <GalleryFolderCard
+                  folder={folder}
+                  onOpen={() => setOpenFolderId(folder.id)}
+                />
+              </Reveal>
             ))}
           </div>
         )}
       </div>
+
+      {openFolder ? (
+        <GalleryModal
+          folder={openFolder}
+          onClose={() => setOpenFolderId(null)}
+        />
+      ) : null}
     </section>
   )
 }

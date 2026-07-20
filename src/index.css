@@ -23,17 +23,59 @@
   }
 
   .section-link {
-    @apply inline-flex min-h-12 w-full items-center justify-center border border-brand-border bg-brand-surface px-5 text-xs font-bold uppercase tracking-[0.14em] text-brand-text transition-colors hover:border-brand-accent hover:text-brand-accent sm:w-auto sm:min-h-11 sm:px-6 sm:text-sm sm:tracking-[0.15em];
+    @apply inline-flex min-h-12 w-full items-center justify-center border border-brand-border bg-brand-surface px-5 text-xs font-bold uppercase tracking-[0.14em] text-brand-text hover:border-brand-accent hover:text-brand-accent sm:w-auto sm:min-h-11 sm:px-6 sm:text-sm sm:tracking-[0.15em];
+  }
+
+  .contact-date-input {
+    @apply w-full pr-12;
+    color-scheme: dark;
+  }
+
+  .contact-date-input::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 3rem;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .contact-date-input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
+  .glow-box {
+    --box-accent: var(--color-brand-accent);
+    --box-glow: #d4ff0060;
+    transition:
+      border-color 500ms ease,
+      box-shadow 500ms ease;
+    box-shadow: 0 0 0 transparent;
+  }
+
+  .glow-box--lit {
+    border-color: var(--box-accent);
+    box-shadow: 0 0 28px var(--box-glow);
+  }
+
+  .glow-box--lit:hover {
+    box-shadow: 0 0 36px var(--box-glow);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow-box {
+      transition: none;
+    }
   }
 }
 
 @layer base {
   html {
-    @apply scroll-smooth overflow-x-hidden bg-brand-bg;
+    @apply bg-brand-bg;
   }
 
   body {
-    @apply m-0 min-h-dvh overflow-x-hidden bg-brand-bg text-base leading-relaxed antialiased text-brand-text;
+    @apply m-0 min-h-dvh bg-brand-bg text-base leading-relaxed antialiased text-brand-text;
     font-family: var(--font-sans);
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);

@@ -73,7 +73,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={`transform-gpu transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${active ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"} ${className}`}
+      className={`transform-gpu transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${active ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"} ${className}`}
       style={style}
     >
       {children}
@@ -91,7 +91,7 @@ type RevealStaggerProps = {
 }
 
 const staggerAnimBase =
-  "transform-gpu transition-[opacity,transform] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+  "transform-gpu transition-[opacity,transform] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
 
 /**
  * Staggers reveal for a small set of children (e.g. story cards).

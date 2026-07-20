@@ -1,4 +1,5 @@
 import type { GenreTrack } from "../../data/genres"
+import { GlowBox } from "../GlowBox"
 
 type TrackListProps = {
   tracks: GenreTrack[]
@@ -24,11 +25,13 @@ const TrackList = ({
 
           return (
             <li key={track.id}>
-              <button
+              <GlowBox
+                as="button"
                 type="button"
+                sectionId="music"
                 onClick={() => onSelect(track.id)}
                 aria-pressed={active}
-                className={`flex w-full items-center gap-4 px-4 py-4 text-left transition-colors sm:px-6 ${
+                className={`flex w-full items-center gap-4 border border-transparent px-4 py-4 text-left sm:px-6 ${
                   active
                     ? "bg-brand-surface-2 text-[var(--genre-accent)]"
                     : "text-brand-text hover:bg-brand-surface-2/60 hover:text-[var(--genre-accent)]"
@@ -40,7 +43,7 @@ const TrackList = ({
                 <span className="text-sm font-semibold uppercase tracking-[0.12em] sm:text-base">
                   {track.title}
                 </span>
-              </button>
+              </GlowBox>
             </li>
           )
         })}

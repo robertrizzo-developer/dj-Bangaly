@@ -2,6 +2,7 @@ import { SOCIAL_LINKS } from "../../data/socials"
 import { pageContainer, sectionY, sectionTitle } from "../../layout/patterns"
 import { useLanguage } from "../../i18n/useLanguage"
 import { Reveal } from "../Reveal"
+import { GlowBox } from "../GlowBox"
 
 const PLACEHOLDER_TILES = Array.from({ length: 8 }, (_, i) => i)
 
@@ -20,15 +21,17 @@ const SocialsSection = () => {
 
         <Reveal className="mb-10 grid grid-cols-2 gap-3 sm:mb-12 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
           {SOCIAL_LINKS.map((link) => (
-            <a
+            <GlowBox
               key={link.id}
+              as="a"
+              sectionId="socials"
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
               className="section-link"
             >
               {link.label}
-            </a>
+            </GlowBox>
           ))}
         </Reveal>
 

@@ -1,5 +1,6 @@
 import type { ImgHTMLAttributes, ReactNode } from "react"
 import { OptimizedImage } from "../OptimizedImage"
+import { Reveal } from "../Reveal"
 
 export type GalleryGridProps = {
   images: string[]
@@ -137,67 +138,73 @@ export function GalleryGrid({ images }: GalleryGridProps) {
       {rows.map((row, ri) => {
         if (row.type === "hero") {
           return (
-            <div key={`row-${ri}-hero`} className={heroGrid}>
-              <div className={`${cell} ${mobileSize()} sm:w-full`}>
-                <GalleryImageFrame>
-                  <OptimizedImage
-                    src={row.src}
-                    alt=""
-                    layout="intrinsic"
-                    {...imgProps(row.index)}
-                  />
-                </GalleryImageFrame>
+            <Reveal key={`row-${ri}-hero`}>
+              <div className={heroGrid}>
+                <div className={`${cell} ${mobileSize()} sm:w-full`}>
+                  <GalleryImageFrame>
+                    <OptimizedImage
+                      src={row.src}
+                      alt=""
+                      layout="intrinsic"
+                      {...imgProps(row.index)}
+                    />
+                  </GalleryImageFrame>
+                </div>
               </div>
-            </div>
+            </Reveal>
           )
         }
 
         if (row.type === "single") {
           return (
-            <div key={`row-${ri}-single`} className={heroGrid}>
-              <div
-                className={`${cell} ${mobileSize()} sm:w-full mx-auto max-w-full`}
-              >
-                <GalleryImageFrame>
-                  <OptimizedImage
-                    src={row.src}
-                    alt=""
-                    layout="intrinsic"
-                    {...imgProps(row.index)}
-                  />
-                </GalleryImageFrame>
+            <Reveal key={`row-${ri}-single`}>
+              <div className={heroGrid}>
+                <div
+                  className={`${cell} ${mobileSize()} sm:w-full mx-auto max-w-full`}
+                >
+                  <GalleryImageFrame>
+                    <OptimizedImage
+                      src={row.src}
+                      alt=""
+                      layout="intrinsic"
+                      {...imgProps(row.index)}
+                    />
+                  </GalleryImageFrame>
+                </div>
               </div>
-            </div>
+            </Reveal>
           )
         }
 
         const gridClass = row.variant === 0 ? pairGridA : pairGridB
 
         return (
-          <div key={`row-${ri}-pair`} className={gridClass}>
-            <div className={`${pairCell} ${mobileSize()} sm:w-full`}>
-              <GalleryImageFrame stretch>
-                <OptimizedImage
-                  src={row.left}
-                  alt=""
-                  layout="intrinsic"
-                  wrapperClassName={pairImageWrapper}
-                  {...imgProps(row.leftIndex)}
-                />
-              </GalleryImageFrame>
+          <Reveal key={`row-${ri}-pair`}>
+            <div className={gridClass}>
+              <div className={`${pairCell} ${mobileSize()} sm:w-full`}>
+                <GalleryImageFrame stretch>
+                  <OptimizedImage
+                    src={row.left}
+                    alt=""
+                    layout="intrinsic"
+                    wrapperClassName={pairImageWrapper}
+                    {...imgProps(row.leftIndex)}
+                  />
+                </GalleryImageFrame>
+              </div>
+              <div className={`${pairCell} ${mobileSize()} sm:w-full`}>
+                <GalleryImageFrame stretch>
+                  <OptimizedImage
+                    src={row.right}
+                    alt=""
+                    layout="intrinsic"
+                    wrapperClassName={pairImageWrapper}
+                    {...imgProps(row.rightIndex)}
+                  />
+                </GalleryImageFrame>
+              </div>
             </div>
-            <div className={`${pairCell} ${mobileSize()} sm:w-full`}>
-              <GalleryImageFrame stretch>
-                <OptimizedImage
-                  src={row.right}
-                  alt=""
-                  layout="intrinsic"
-                  wrapperClassName={pairImageWrapper}
-                  {...imgProps(row.rightIndex)}
-                />
-              </GalleryImageFrame>
-            </div>
-          </div>
+          </Reveal>
         )
       })}
     </div>
