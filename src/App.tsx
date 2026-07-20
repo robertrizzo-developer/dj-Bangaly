@@ -5,20 +5,23 @@ import Home from "./pages/Home"
 import ScrollToTopButton from "./components/ScrollToTopButton"
 import ScrollToTopOnLoad from "./components/ScrollToTopOnLoad"
 import { ActiveSectionProvider } from "./hooks/useActiveSection"
+import { OverlayProvider } from "./hooks/useOverlayOpen"
 
 function App() {
   return (
     <Router>
       <ScrollToTopOnLoad />
       <ActiveSectionProvider>
-        <Navbar />
-        <main id="main-content" className="min-h-dvh">
-          <Routes>
-            <Route path="/" element={<Home />} />
-          </Routes>
-        </main>
-        <ScrollToTopButton />
-        <Footer />
+        <OverlayProvider>
+          <Navbar />
+          <main id="main-content" className="min-h-dvh">
+            <Routes>
+              <Route path="/" element={<Home />} />
+            </Routes>
+          </main>
+          <ScrollToTopButton />
+          <Footer />
+        </OverlayProvider>
       </ActiveSectionProvider>
     </Router>
   )

@@ -42,6 +42,16 @@ export type TranslationTree = {
     title: string
     subtitle: string
     emptyState: string
+    openFolder: string
+    closeModal: string
+    photoCount: string
+    folders: Record<
+      "event1",
+      {
+        title: string
+        description: string
+      }
+    >
   }
   socials: {
     title: string
@@ -133,6 +143,15 @@ export const translations: Record<Locale, TranslationTree> = {
       title: "Galleri",
       subtitle: "Ögonblick från klubbar, festivaler och privata event.",
       emptyState: "Bilder kommer snart.",
+      openFolder: "Visa bilder",
+      closeModal: "Stäng",
+      photoCount: "bilder",
+      folders: {
+        event1: {
+          title: "Event 1",
+          description: "Foton från ett live-set — klubb, dansgolv och stämning.",
+        },
+      },
     },
     socials: {
       title: "Socialt",
@@ -225,6 +244,15 @@ export const translations: Record<Locale, TranslationTree> = {
       title: "Gallery",
       subtitle: "Moments from clubs, festivals, and private events.",
       emptyState: "Photos coming soon.",
+      openFolder: "View photos",
+      closeModal: "Close",
+      photoCount: "photos",
+      folders: {
+        event1: {
+          title: "Event 1",
+          description: "Photos from a live set — club energy, dance floor, and vibe.",
+        },
+      },
     },
     socials: {
       title: "Socials",
